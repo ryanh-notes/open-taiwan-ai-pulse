@@ -1,0 +1,570 @@
+{
+  "dataset_name": "Open Taiwan AI Supply-Chain Pulse",
+  "slug": "open-taiwan-ai-pulse",
+  "version": "v2.0.0",
+  "start_ym": "2018-01",
+  "scope_note": "Taiwan statutory monthly operating revenues (TWSE/MOPS) normalized to USD via BIS WS_XRU and anchored to 7 U.S. SEC EDGAR XBRL filers. Explicitly excludes Korea HBM (SK hynix/Samsung), Japan ABF/SPE (Ibiden/Advantest), and Mainland optical transceivers (Innolight/Eoptolink). Curated discretionary monitoring universe—not a survivorship-free quant backtesting index.",
+  "series_companion": {
+    "name": "Open Memory Price Panel (1957–2026)",
+    "repo_url": "https://github.com/ryanh-notes/open-memory-panel",
+    "live_url": "https://ryanh-notes.github.io/open-memory-panel/"
+  },
+  "consolidation_pairs": [
+    {
+      "parent_ticker": "3231",
+      "subsidiary_ticker": "6669",
+      "derived_ticker": "3231_EX_6669",
+      "derived_name_en": "Wistron (ex-Wiwynn)",
+      "derived_name_zh": "纬创（剔除并表纬颖）",
+      "rule": "Under Taiwan IFRS 10, Wistron (3231) 100% consolidates subsidiary Wiwynn (6669). All aggregate Layer 4 and composite dollar totals use Wistron_ex_Wiwynn + Wiwynn to eliminate literal consolidation double-counting."
+    }
+  ],
+  "layers": [
+    {
+      "id": "foundry_cowos",
+      "label_en": "Foundry, CoWoS Packaging, Equipment & Substrates",
+      "label_zh": "晶圆代工、CoWoS 封测设备与载板",
+      "short_en": "Foundry & CoWoS",
+      "color": "#3b3b8f",
+      "order": 1
+    },
+    {
+      "id": "server_asic",
+      "label_en": "Pure-Play Server Silicon & Custom AI ASIC",
+      "label_zh": "纯服务器芯片与定制 AI ASIC",
+      "short_en": "BMC & AI ASIC",
+      "color": "#0f766e",
+      "order": 2
+    },
+    {
+      "id": "memory_ex_hbm",
+      "label_en": "Ex-HBM Memory & Flash Channel Proxy",
+      "label_zh": "非 HBM 存储芯片、主控与模组代理",
+      "short_en": "Memory (Ex-HBM)",
+      "color": "#b91c1c",
+      "order": 3
+    },
+    {
+      "id": "ai_server_odm",
+      "label_en": "AI Server & Rack ODMs (IFRS De-Consolidated)",
+      "label_zh": "AI 服务器与机柜代工（IFRS 去重）",
+      "short_en": "AI Rack ODMs",
+      "color": "#b5651d",
+      "order": 4
+    },
+    {
+      "id": "datacenter_infra",
+      "label_en": "AI Switching, CCL/PCB, Power, Rails & Cooling",
+      "label_zh": "交换机、高端板材、电源、滑轨与液冷",
+      "short_en": "Datacenter Infra",
+      "color": "#2f6b3a",
+      "order": 5
+    }
+  ],
+  "taiwan_tickers": [
+    {
+      "ticker": "2330",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "foundry_cowos",
+      "subsector": "foundry",
+      "name_en": "TSMC",
+      "name_zh": "台积电",
+      "ipo_ym": "1994-09",
+      "role_en": "Leading-edge AI logic foundry & CoWoS advanced packaging",
+      "caveat": ""
+    },
+    {
+      "ticker": "3711",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "foundry_cowos",
+      "subsector": "osat",
+      "name_en": "ASE Technology",
+      "name_zh": "日月光投控",
+      "ipo_ym": "2018-05",
+      "role_en": "OSAT & CoWoS-oS spillover (includes legacy EMS/SiP mix)",
+      "caveat": "Holding company incorporated Apr 30, 2018 (2018-04 rev = 0 quarantined); clean operating history starts 2018-05."
+    },
+    {
+      "ticker": "3037",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "foundry_cowos",
+      "subsector": "abf_substrate",
+      "name_en": "Unimicron",
+      "name_zh": "欣兴",
+      "ipo_ym": "1998-06",
+      "role_en": "ABF IC substrates for AI GPUs and hyperscaler ASICs",
+      "caveat": ""
+    },
+    {
+      "ticker": "3189",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "foundry_cowos",
+      "subsector": "abf_substrate",
+      "name_en": "Kinsus",
+      "name_zh": "景硕",
+      "ipo_ym": "2004-11",
+      "role_en": "BT & ABF substrates for AI accelerators and memory packages",
+      "caveat": ""
+    },
+    {
+      "ticker": "6223",
+      "market": "otc",
+      "issuer_type": "domestic",
+      "layer": "foundry_cowos",
+      "subsector": "probe_card",
+      "name_en": "MPI Corp",
+      "name_zh": "旺矽",
+      "ipo_ym": "2003-01",
+      "role_en": "High-pin-count MEMS probe cards for GPU & AI ASIC wafer test",
+      "caveat": ""
+    },
+    {
+      "ticker": "3131",
+      "market": "otc",
+      "issuer_type": "domestic",
+      "layer": "foundry_cowos",
+      "subsector": "cowos_equip",
+      "name_en": "Scientech",
+      "name_zh": "弘塑",
+      "ipo_ym": "2011-01",
+      "role_en": "CoWoS wet-process cleaning & advanced packaging equipment",
+      "caveat": ""
+    },
+    {
+      "ticker": "6187",
+      "market": "otc",
+      "issuer_type": "domestic",
+      "layer": "foundry_cowos",
+      "subsector": "cowos_equip",
+      "name_en": "AllRing Tech",
+      "name_zh": "万润",
+      "ipo_ym": "2003-01",
+      "role_en": "CoWoS dispensing, AOI & passive-component packaging tools",
+      "caveat": ""
+    },
+    {
+      "ticker": "5274",
+      "market": "otc",
+      "issuer_type": "domestic",
+      "layer": "server_asic",
+      "subsector": "bmc",
+      "name_en": "ASPEED",
+      "name_zh": "信骅",
+      "ipo_ym": "2013-04",
+      "role_en": "Dominant global server BMC supplier (purest server shipment volume proxy)",
+      "caveat": ""
+    },
+    {
+      "ticker": "3661",
+      "market": "sii",
+      "issuer_type": "ky",
+      "layer": "server_asic",
+      "subsector": "ai_asic",
+      "name_en": "Alchip-KY",
+      "name_zh": "世芯-KY",
+      "ipo_ym": "2014-10",
+      "role_en": "Hyperscaler custom AI ASIC design & turnkey production",
+      "caveat": "Foreign KY issuer extracted from MOPS _1.html."
+    },
+    {
+      "ticker": "3443",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "server_asic",
+      "subsector": "ai_asic",
+      "name_en": "GUC (Global Unichip)",
+      "name_zh": "创意",
+      "ipo_ym": "2006-11",
+      "role_en": "TSMC-backed AI ASIC design service & HBM/CoWoS interposer IP",
+      "caveat": ""
+    },
+    {
+      "ticker": "2408",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "memory_ex_hbm",
+      "subsector": "dram_fab",
+      "name_en": "Nanya Tech",
+      "name_zh": "南亚科",
+      "ipo_ym": "2000-08",
+      "role_en": "Pure-play DDR4/DDR5 commodity DRAM producer (zero HBM)",
+      "caveat": "Ex-HBM commodity DRAM producer; does not capture SK hynix/Micron HBM3e/HBM4 mix."
+    },
+    {
+      "ticker": "2344",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "memory_ex_hbm",
+      "subsector": "dram_fab",
+      "name_en": "Winbond",
+      "name_zh": "华邦电",
+      "ipo_ym": "1995-10",
+      "role_en": "Specialty DRAM, NOR Flash & consolidated Nuvoton MCUs (zero HBM)",
+      "caveat": "Consolidated revenue includes Nuvoton MCU subsidiary."
+    },
+    {
+      "ticker": "8299",
+      "market": "otc",
+      "issuer_type": "domestic",
+      "layer": "memory_ex_hbm",
+      "subsector": "nand_ctrl_module",
+      "name_en": "Phison",
+      "name_zh": "群联",
+      "ipo_ym": "2004-12",
+      "role_en": "Fabless enterprise SSD & NAND flash controller/module supplier",
+      "caveat": "Fabless NAND buyer/controller—not a 3D TLC wafer fab; exposed to inventory LCM cycles."
+    },
+    {
+      "ticker": "3260",
+      "market": "otc",
+      "issuer_type": "domestic",
+      "layer": "memory_ex_hbm",
+      "subsector": "nand_ctrl_module",
+      "name_en": "ADATA",
+      "name_zh": "威刚",
+      "ipo_ym": "2004-10",
+      "role_en": "Channel DRAM & SSD/NAND retail module distributor (mixed DRAM+NAND)",
+      "caveat": "Mixed DRAM + SSD/NAND channel exposure (~30%+ flash); sensitive to spot/retail pricing."
+    },
+    {
+      "ticker": "2337",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "memory_ex_hbm",
+      "subsector": "nor_rom_slc",
+      "name_en": "Macronix",
+      "name_zh": "旺宏",
+      "ipo_ym": "1995-03",
+      "role_en": "NOR Flash, ROM & SLC NAND supplier (excluded from 3D TLC NAND proxies)",
+      "caveat": "NOR/ROM/SLC focus—explicitly excluded from 3D TLC NAND wafer-spot proxy tests."
+    },
+    {
+      "ticker": "2317",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "ai_server_odm",
+      "subsector": "rack_odm_mixed",
+      "name_en": "Hon Hai (Foxconn)",
+      "name_zh": "鸿海",
+      "ipo_ym": "1991-06",
+      "role_en": "Flagship AI rack integrator (GB200/GB300/Rubin) + consumer smartphones",
+      "caveat": "Heavy smartphone seasonality (~36% of composite dollars); excluded from ai_core_ex_honhai."
+    },
+    {
+      "ticker": "2382",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "ai_server_odm",
+      "subsector": "rack_odm",
+      "name_en": "Quanta Computer",
+      "name_zh": "广达",
+      "ipo_ym": "1999-01",
+      "role_en": "Tier-1 hyperscaler AI server & rack ODM (with legacy NB mix)",
+      "caveat": ""
+    },
+    {
+      "ticker": "6669",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "ai_server_odm",
+      "subsector": "rack_odm_pure",
+      "name_en": "Wiwynn",
+      "name_zh": "纬颖",
+      "ipo_ym": "2019-03",
+      "role_en": "Pure-play hyperscaler cloud & AI server ODM (Wistron subsidiary)",
+      "caveat": "Listed TWSE Mar 2019; pre-IPO rows (<2019-03) excluded from composites; de-consolidated from parent 3231."
+    },
+    {
+      "ticker": "3231",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "ai_server_odm",
+      "subsector": "gpu_baseboard",
+      "name_en": "Wistron",
+      "name_zh": "纬创",
+      "ipo_ym": "2003-08",
+      "role_en": "AI GPU baseboard (UBB/OAM) & compute trays (consolidates 6669 Wiwynn)",
+      "caveat": "IFRS 10 parent of 6669 Wiwynn; composites strictly use derived Wistron_ex_Wiwynn = 3231 - 6669."
+    },
+    {
+      "ticker": "2356",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "ai_server_odm",
+      "subsector": "server_odm",
+      "name_en": "Inventec",
+      "name_zh": "英业达",
+      "ipo_ym": "1996-11",
+      "role_en": "Enterprise & hyperscaler AI server motherboard/rack ODM",
+      "caveat": ""
+    },
+    {
+      "ticker": "2308",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "datacenter_infra",
+      "subsector": "power_cooling",
+      "name_en": "Delta Electronics",
+      "name_zh": "台达电",
+      "ipo_ym": "1988-12",
+      "role_en": "AI rack power shelves, HVDC & liquid cooling CDUs (+ EV/industrial)",
+      "caveat": "Includes non-AI industrial automation & EV power mix."
+    },
+    {
+      "ticker": "2345",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "datacenter_infra",
+      "subsector": "ai_switch",
+      "name_en": "Accton",
+      "name_zh": "智邦",
+      "ipo_ym": "1995-11",
+      "role_en": "400G/800G white-box AI datacenter switches & SmartNICs",
+      "caveat": ""
+    },
+    {
+      "ticker": "2383",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "datacenter_infra",
+      "subsector": "ai_ccl",
+      "name_en": "Elite Material (EMC)",
+      "name_zh": "台光电",
+      "ipo_ym": "1998-03",
+      "role_en": "Ultra-low-loss CCL for AI GPU & 800G switch boards",
+      "caveat": ""
+    },
+    {
+      "ticker": "2368",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "datacenter_infra",
+      "subsector": "ai_pcb",
+      "name_en": "Gold Circuit (GCE)",
+      "name_zh": "金像电",
+      "ipo_ym": "1998-03",
+      "role_en": "High-layer-count AI server & 800G switch PCBs",
+      "caveat": ""
+    },
+    {
+      "ticker": "3017",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "datacenter_infra",
+      "subsector": "liquid_cooling",
+      "name_en": "AVC",
+      "name_zh": "奇鋐",
+      "ipo_ym": "2002-08",
+      "role_en": "AI server 3DVC & liquid cooling cold-plate modules",
+      "caveat": ""
+    },
+    {
+      "ticker": "3324",
+      "market": "otc",
+      "issuer_type": "domestic",
+      "layer": "datacenter_infra",
+      "subsector": "liquid_cooling",
+      "name_en": "Auras",
+      "name_zh": "双鸿",
+      "ipo_ym": "2005-03",
+      "role_en": "Liquid cooling cold plates, manifolds & CDU assemblies",
+      "caveat": ""
+    },
+    {
+      "ticker": "2059",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "datacenter_infra",
+      "subsector": "server_rails",
+      "name_en": "King Slide",
+      "name_zh": "川湖",
+      "ipo_ym": "2008-03",
+      "role_en": "Near-monopoly heavy-duty slide rails for AI GPU racks (GB200/NVL72)",
+      "caveat": ""
+    },
+    {
+      "ticker": "3533",
+      "market": "sii",
+      "issuer_type": "domestic",
+      "layer": "datacenter_infra",
+      "subsector": "sockets",
+      "name_en": "Lotes",
+      "name_zh": "嘉泽",
+      "ipo_ym": "2007-11",
+      "role_en": "Server CPU/GPU sockets, PCIe Gen5/6 & UQD liquid-cooling connectors",
+      "caveat": ""
+    },
+    {
+      "ticker": "3665",
+      "market": "sii",
+      "issuer_type": "ky",
+      "layer": "datacenter_infra",
+      "subsector": "aec_interconnect",
+      "name_en": "BizLink-KY",
+      "name_zh": "贸联-KY",
+      "ipo_ym": "2011-04",
+      "role_en": "Active Electrical Cables (AEC), high-power busbars & rack harnesses",
+      "caveat": "Foreign KY issuer extracted from MOPS _1.html."
+    }
+  ],
+  "us_anchors": [
+    {
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "role": "chipmaker",
+      "name_en": "NVIDIA",
+      "fye_month": 1,
+      "rev_tags": [
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "SalesRevenueNet"
+      ],
+      "capex_tags": [
+        "PaymentsToAcquireProductiveAssets",
+        "PaymentsToAcquirePropertyPlantAndEquipment"
+      ],
+      "lease_tags": [
+        "RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"
+      ],
+      "unpaid_capex_tags": [
+        "CapitalExpendituresIncurredButNotYetPaid"
+      ]
+    },
+    {
+      "ticker": "MU",
+      "cik": "0000723125",
+      "role": "chipmaker",
+      "name_en": "Micron Technology",
+      "fye_month": 8,
+      "rev_tags": [
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "Revenues",
+        "SalesRevenueNet"
+      ],
+      "capex_tags": [
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets"
+      ],
+      "lease_tags": [
+        "RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"
+      ],
+      "unpaid_capex_tags": [
+        "CapitalExpendituresIncurredButNotYetPaid"
+      ]
+    },
+    {
+      "ticker": "AMD",
+      "cik": "0000002488",
+      "role": "chipmaker",
+      "name_en": "AMD",
+      "fye_month": 12,
+      "rev_tags": [
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "Revenues",
+        "SalesRevenueNet"
+      ],
+      "capex_tags": [
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets"
+      ],
+      "lease_tags": [
+        "RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"
+      ],
+      "unpaid_capex_tags": [
+        "CapitalExpendituresIncurredButNotYetPaid"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "role": "hyperscaler",
+      "name_en": "Microsoft",
+      "fye_month": 6,
+      "rev_tags": [
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "Revenues",
+        "SalesRevenueNet"
+      ],
+      "capex_tags": [
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets"
+      ],
+      "lease_tags": [
+        "RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"
+      ],
+      "unpaid_capex_tags": [
+        "CapitalExpendituresIncurredButNotYetPaid"
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "cik": "0001652044",
+      "role": "hyperscaler",
+      "name_en": "Alphabet",
+      "fye_month": 12,
+      "rev_tags": [
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "SalesRevenueNet"
+      ],
+      "capex_tags": [
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets"
+      ],
+      "lease_tags": [
+        "RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"
+      ],
+      "unpaid_capex_tags": [
+        "CapitalExpendituresIncurredButNotYetPaid"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "cik": "0001018724",
+      "role": "hyperscaler",
+      "name_en": "Amazon",
+      "fye_month": 12,
+      "rev_tags": [
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "Revenues",
+        "SalesRevenueNet"
+      ],
+      "capex_tags": [
+        "PaymentsToAcquireProductiveAssets",
+        "PaymentsToAcquirePropertyPlantAndEquipment"
+      ],
+      "lease_tags": [
+        "RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"
+      ],
+      "unpaid_capex_tags": [
+        "CapitalExpendituresIncurredButNotYetPaid"
+      ]
+    },
+    {
+      "ticker": "META",
+      "cik": "0001326801",
+      "role": "hyperscaler",
+      "name_en": "Meta Platforms",
+      "fye_month": 12,
+      "rev_tags": [
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "Revenues",
+        "SalesRevenueNet"
+      ],
+      "capex_tags": [
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets"
+      ],
+      "lease_tags": [
+        "RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"
+      ],
+      "unpaid_capex_tags": [
+        "CapitalExpendituresIncurredButNotYetPaid"
+      ]
+    }
+  ]
+}

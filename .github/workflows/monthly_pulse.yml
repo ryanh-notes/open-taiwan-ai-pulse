@@ -1,0 +1,119 @@
+name: Monthly Pulse ETL, Audit & GitHub Pages Deploy (v2.0)
+
+on:
+  schedule:
+    # 11th (day after Taiwan statutory 10th MOPS deadline) + 15th (CNY/holiday catch-up)
+    - cron: "0 6 11,15 * *"
+    # Weekly Monday refresh for newly filed U.S. SEC 10-Q / 10-K reports
+    - cron: "0 6 * * 1"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: "pages-open-taiwan-ai-pulse"
+  cancel-in-progress: false
+
+jobs:
+  # Job 1: Isolated, zero-binary-bloat ETL + Hard Audit + Semantic-Diff Commit
+  etl-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Incremental Bronze Fetch (resilient --allow-cached + completeness gates)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'OpenTaiwanAIPulse research@ryanh-notes.dev' }}
+        run: |
+          python3 scripts/fetch_mops.py --incremental --allow-cached --delay 0.35
+          python3 scripts/fetch_fx.py --allow-cached
+          python3 scripts/fetch_sec_xbrl.py --allow-cached --delay 0.25
+
+      - name: Run zero-dependency Silver/Gold audit & compiler (v2.0 hard gates)
+        run: python3 scripts/audit_and_build.py
+
+      - name: Verify deterministic zero-diff idempotency & run pytest suite
+        run: |
+          pip install --quiet pytest==8.3.4
+          HASH1=$(sha256sum data/gold/metrics_verified.json AUDIT_REPORT.md datapackage.json site/data.js)
+          python3 scripts/audit_and_build.py
+          HASH2=$(sha256sum data/gold/metrics_verified.json AUDIT_REPORT.md datapackage.json site/data.js)
+          test "$HASH1" = "$HASH2"
+          pytest -v tests/test_pipeline.py
+
+      - name: Auto-commit ONLY if semantic data or schema contracts changed
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain data/ config/ AUDIT_REPORT.md datapackage.json reports/verified_vars.typ site/data.js site/*.csv)" ]]; then
+            LATEST_YM=$(python3 -c "import json; print(json.load(open('data/gold/metrics_verified.json'))['latest_ym'])")
+            git add data/ config/ AUDIT_REPORT.md datapackage.json reports/verified_vars.typ site/data.js site/taiwan_monthly_panel.csv site/us_sec_quarterly_panel.csv
+            git commit -m "chore(data): automated pulse update through ${LATEST_YM} (v2.0 audit passed)"
+            git push
+          else
+            echo "No semantic data changes detected — skipping commit (zero churn)."
+          fi
+
+  # Job 2: Isolated Rendering & GitHub Pages Deploy (never mutates main with binaries)
+  render-and-deploy-pages:
+    needs: etl-audit
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout latest main (post-ETL)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12 & install pinned rendering dependencies
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned requirements
+        run: pip install --quiet -r requirements.txt
+
+      - name: Build typed Parquet exports & deterministic figures
+        run: |
+          python3 scripts/audit_and_build.py
+          python3 scripts/generate_report_assets.py
+
+      - name: Install CJK & serif fonts for Typst PDF compilation on Ubuntu
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-liberation
+
+      - name: Set up Typst 0.15.1
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+
+      - name: Compile EN & ZH research PDFs directly into ./site
+        run: |
+          typst compile reports/Taiwan_AI_Supply_Chain_Pulse_EN.typ site/Taiwan_AI_Supply_Chain_Pulse_EN.pdf
+          typst compile reports/Taiwan_AI_Supply_Chain_Pulse_ZH.typ site/Taiwan_AI_Supply_Chain_Pulse_ZH.pdf
+
+      - name: Setup & Upload GitHub Pages artifact
+        uses: actions/configure-pages@v5
+      - name: Upload ./site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

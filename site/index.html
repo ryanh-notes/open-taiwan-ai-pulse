@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Taiwan AI Supply-Chain Pulse (2018–2026) — Audited Bitemporal Revenue &amp; SEC PIT Benchmarks</title>
+  <meta name="description" content="Automated, zero-API-key bitemporal panel tracking 29 pure-play Taiwan AI hardware leaders across 5 physical stack layers (IFRS 10 de-consolidated, BIS USD-normalized) with U.S. SEC EDGAR XBRL Random Walk benchmarks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Open Taiwan AI Supply-Chain Pulse (2018–2026)" />
+  <meta property="og:description" content="29 pure-play Taiwan AI hardware leaders across 5 layers + 7 U.S. SEC XBRL anchors. IFRS de-consolidated, sequential MoM vs 5Y seasonal norm, and bitemporal PIT vs Random Walk benchmarks." />
+  <meta property="og:image" content="./og_preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@ryanh_notes" />
+  <meta name="twitter:title" content="Open Taiwan AI Supply-Chain Pulse (2018–2026)" />
+  <meta name="twitter:description" content="Audited Taiwan MOPS monthly panel (IFRS de-consolidated) + BIS FX + SEC EDGAR XBRL bitemporal PIT benchmarks." />
+  <meta name="twitter:image" content="./og_preview.png" />
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+    integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC"
+    crossorigin="anonymous"></script>
+  <script src="./data.js"></script>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f4f3ee;
+      --ink: #18181b;
+      --muted: #52525b;
+      --border: #e4e2da;
+      --indigo: #3b3b8f;
+      --teal: #0f766e;
+      --green: #2f6b3a;
+      --ochre: #b5651d;
+      --crimson: #b91c1c;
+      --serif: Georgia, "Songti SC", "Noto Serif SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 26px 24px 64px; }
+    .series-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 14px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+    .series-bar a { color: var(--indigo); font-weight: 600; text-decoration: none; }
+    .series-bar a:hover { text-decoration: underline; }
+    header { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill { font-family: var(--mono); font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+    .pill.verified { border-color: #bbf7d0; background: #f0fdf4; color: var(--green); font-weight: 600; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; transition: all 0.15s ease; }
+    .btn:hover { border-color: var(--indigo); color: var(--indigo); }
+    .btn.primary { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .btn.primary:hover { background: #2d2d72; color: #fff; }
+    h1 { font-family: var(--serif); font-size: clamp(27px, 3.7vw, 38px); line-height: 1.18; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 15px; color: var(--muted); max-width: 940px; margin: 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 15px; margin-bottom: 24px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--indigo); border-radius: 8px; padding: 15px 17px; }
+    .kpi.teal { border-top-color: var(--teal); }
+    .kpi.crimson { border-top-color: var(--crimson); }
+    .kpi.ochre { border-top-color: var(--ochre); }
+    .kpi.green { border-top-color: var(--green); }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+    .kpi-val { font-family: var(--serif); font-size: 26px; font-weight: 700; line-height: 1.15; margin-bottom: 5px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .section-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin-bottom: 24px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 22px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .card h2 { font-family: var(--serif); font-size: 19px; margin: 0 0 4px; }
+    .card-desc { font-size: 12.8px; color: var(--muted); margin: 0; max-width: 720px; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; background: var(--surface-alt); }
+    .seg button { border: 0; background: transparent; padding: 6px 10px; font-size: 11.8px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .seg button.active { background: var(--indigo); color: #fff; }
+    select.picker { font-family: var(--sans); font-size: 12.2px; font-weight: 600; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+    .chart-box { position: relative; height: 355px; width: 100%; }
+    .chart-box.tall { height: 395px; }
+    .callout { margin-top: 12px; padding: 10px 13px; border-radius: 6px; border-left: 3.5px solid var(--green); background: #f3f8f4; font-size: 12.6px; color: #1f2937; }
+    .callout.warn { border-left-color: var(--ochre); background: #fbf5ee; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.4px; }
+    th, td { padding: 7.5px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 10.8px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--surface-alt); position: sticky; top: 0; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    .pos { color: var(--green); font-weight: 700; }
+    .neg { color: var(--crimson); font-weight: 700; }
+    .layer-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .table-scroll { max-height: 415px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 12px; }
+    .audit-item { border: 1px solid var(--border); border-left: 3.5px solid var(--indigo); border-radius: 6px; padding: 12px 14px; background: #fcfcfb; font-size: 12.6px; }
+    .audit-item.warn { border-left-color: var(--ochre); }
+    .audit-item strong { display: block; margin-bottom: 4px; color: var(--ink); }
+    footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.4px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer a { color: var(--indigo); text-decoration: none; font-weight: 600; }
+    @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } .chart-box { height: 295px; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series-bar">
+    <span id="seriesText"></span>
+    <span>
+      <a href="https://ryanh-notes.github.io/open-memory-panel/" target="_blank" rel="noopener" id="companionLink">Open Memory Price Panel (Price Side) ↗</a>
+      &nbsp;·&nbsp;
+      <a href="https://x.com/ryanh_notes" target="_blank" rel="noopener">@ryanh_notes</a>
+    </span>
+  </div>
+
+  <header>
+    <div class="topbar">
+      <div class="badge-row">
+        <span class="pill verified" id="pillVerified">IFRS Dedup · Bitemporal PIT</span>
+        <span class="pill" id="pillVersion"></span>
+        <span class="pill" id="pillSpan"></span>
+        <span class="pill" id="pillRows"></span>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="langToggle">中文</button>
+        <a class="btn" href="./Taiwan_AI_Supply_Chain_Pulse_EN.pdf" target="_blank">EN PDF</a>
+        <a class="btn" href="./Taiwan_AI_Supply_Chain_Pulse_ZH.pdf" target="_blank">中文 PDF</a>
+        <a class="btn" href="./taiwan_monthly_panel.csv" download>TW CSV</a>
+        <a class="btn" href="./us_sec_quarterly_panel.csv" download>SEC CSV</a>
+        <a class="btn" href="https://github.com/ryanh-notes/open-taiwan-ai-pulse" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <h1 id="pageTitle"></h1>
+    <p class="subtitle" id="pageSub"></p>
+  </header>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <section class="section-grid">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="c1Title"></h2>
+          <p class="card-desc" id="c1Desc"></p>
+        </div>
+        <div class="seg" id="c1Mode">
+          <button data-mode="ew_median_3m_usd_yoy_pct" class="active">EW Med 3M YoY</button>
+          <button data-mode="ew_median_usd_yoy_pct">EW Med YoY</button>
+          <button data-mode="ew_median_usd_mom_pct">EW Med MoM</button>
+          <button data-mode="usd_yoy_pct">Dedup USD YoY</button>
+          <button data-mode="cny_adjusted_usd_yoy_pct">CNY-Pooled</button>
+        </div>
+      </div>
+      <div class="chart-box tall"><canvas id="chartLayers"></canvas></div>
+      <div class="callout" id="c1Callout"></div>
+    </div>
+  </section>
+
+  <section class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="c2Title"></h2>
+          <p class="card-desc" id="c2Desc"></p>
+        </div>
+        <select class="picker" id="tickerPicker"></select>
+      </div>
+      <div class="chart-box"><canvas id="chartDrill"></canvas></div>
+      <div class="callout warn" id="c2Callout"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="c3Title"></h2>
+          <p class="card-desc" id="c3Desc"></p>
+        </div>
+        <div class="seg" id="c3Mode">
+          <button data-mode="mu_accel" class="active" id="btnMu">MU ΔYoY vs RW</button>
+          <button data-mode="big4_lvl" id="btnB4">Big-4 vs RW</button>
+          <button data-mode="capex" id="btnCapex">CapEx + Leases</button>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chartSec"></canvas></div>
+      <div class="callout" id="c3Callout"></div>
+    </div>
+  </section>
+
+  <section class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="c4Title"></h2>
+          <p class="card-desc" id="c4Desc"></p>
+        </div>
+        <div class="seg" id="c4Mode">
+          <button data-mode="cny" class="active" id="btnCny">CNY Trap</button>
+          <button data-mode="fx" id="btnFx">FX Wedge</button>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chartAudit"></canvas></div>
+      <div class="callout warn" id="c4Callout"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="tblTitle"></h2>
+          <p class="card-desc" id="tblDesc"></p>
+        </div>
+        <select class="picker" id="layerFilter"></select>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Layer</th>
+              <th class="num">USD ($M)</th>
+              <th class="num">USD MoM</th>
+              <th class="num">vs 5Y Norm</th>
+              <th class="num">USD YoY</th>
+            </tr>
+          </thead>
+          <tbody id="scorecardBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="auditTitle"></h2>
+    <p class="card-desc" id="auditDesc"></p>
+    <div class="audit-grid" id="auditGrid"></div>
+  </section>
+
+  <footer>
+    <span id="footLeft"></span>
+    <span>
+      <a href="https://github.com/ryanh-notes/open-taiwan-ai-pulse" target="_blank" rel="noopener">GitHub Repo</a> ·
+      <a href="https://ryanh-notes.github.io/open-memory-panel/" target="_blank" rel="noopener">Open Memory Price Panel</a> ·
+      <a href="https://x.com/ryanh_notes" target="_blank" rel="noopener">@ryanh_notes</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+const D = window.TAIWAN_AI_PULSE_DATA;
+let lang = "en";
+let c1Metric = "ew_median_3m_usd_yoy_pct";
+let c3View = "mu_accel";
+let c4View = "cny";
+let charts = {};
+
+const LAYER_MAP = Object.fromEntries(D.layers.map(l => [l.id, l]));
+const fmtPct = v => (v === null || v === undefined || v === "") ? "—" : `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(1)}%`;
+const fmtPp = v => (v === null || v === undefined || v === "") ? "—" : `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(1)} pp`;
+
+const I18N = {
+  en: {
+    toggle: "中文",
+    series: "Open AI Economy Data Series · Taiwan Statutory Monthly Revenue Companion (Ex-Korea HBM / Ex-Japan SPE)",
+    companion: "Open Memory Price Panel (Price Side) ↗",
+    verified: "IFRS Dedup · Bitemporal PIT · RW Benchmarked",
+    title: "Open Taiwan AI Supply-Chain Pulse",
+    sub: () => `Automated, zero-API-key bitemporal panel tracking 29 pure-play Taiwan AI hardware leaders across 5 physical stack layers (${D.meta.ym_min}–${D.meta.latest_ym}, BIS USD-normalized), with IFRS 10 de-consolidation, sequential MoM vs. 5Y seasonal norms, and U.S. SEC EDGAR XBRL Random Walk benchmarks. Discretionary monitor—not a survivorship-free quant universe.`,
+    c1Title: "1 · Five-Layer Pure-Play Taiwan AI Pulse (Equal-Weighted Median Primary)",
+    c1Desc: "Equal-weighted medians prevent mega-caps (TSMC, Hon Hai, Delta) from masking specialist bottlenecks. Switch to Sequential MoM or IFRS De-Consolidated USD YoY.",
+    c2Title: "2 · Sequential Memory Divergence & 29-Ticker Drill-Down",
+    c2Desc: "Inspect Ex-HBM DRAM Fabs vs. NAND Controller/Module sequential USD MoM, or drill into any of the 29 individual Taiwan hardware suppliers.",
+    c3Title: "3 · Bitemporal SEC XBRL Anchor vs. Naive Random Walk",
+    c3Desc: "Strictly uses as-first-filed SEC values (isolating restatements) and 91-day normalization for 14-week quarters. Lead days measured to 10-Q/K (8-K releases arrive earlier).",
+    c4Title: "4 · Automated Data-Engineering Audit Catches",
+    c4Desc: "Quantifying the two recurring Asia hardware traps: Lunar New Year (CNY) Jan/Feb calendar swings and BIS TWD/USD FX translation wedges.",
+    tblTitle: () => `5 · Cross-Sectional Scorecard (${D.meta.latest_ym}, Sequential + YoY)`,
+    tblDesc: "All 29 pure-play Taiwan suppliers sorted by USD YoY, showing sequential USD MoM and trailing 5-year seasonal surprise.",
+    auditTitle: "Hardened Audit Trail, Scope Limits & Methodological Safeguards",
+    auditDesc: "Every build verifies primary keys, IFRS 10 Wistron/Wiwynn de-consolidation, Taiwan holiday deadlines, SEC restatement isolation, and deterministic zero-diff hashing.",
+    foot: "Curated by Ryan H. (@ryanh_notes) · MIT (code) + CC BY 4.0 (curated data) · TWSE/MOPS, BIS WS_XRU (BIS does not endorse this work), SEC EDGAR · Not investment advice.",
+    allLayers: "All 5 Layers (29 Tickers)",
+    memOpt: "★ Sequential Memory Split: Ex-HBM DRAM Fabs vs. NAND Ctrl/Module",
+  },
+  zh: {
+    toggle: "English",
+    series: "开源 AI 经济数据系列 · 台湾法定月营收姊妹篇（明确不含韩国 HBM 与日本设备）",
+    companion: "开源存储价格面板（价格侧）↗",
+    verified: "IFRS 去重 · 双时态 PIT · 随机游走基准",
+    title: "台湾 AI 硬件供应链月度脉冲面板",
+    sub: () => `全自动、零 API Key 的双时态实证数据链路：按 5 大物理栈追踪 29 家台湾纯 AI 硬件龙头月营收（${D.meta.ym_min} 至 ${D.meta.latest_ym}，经 BIS 汇率还原为美元），内置纬创/纬颖 IFRS 10 去重、月环比季节性偏离及美股 SEC XBRL 随机游走基准检验。定位为主观基本面监控面板，非无幸存者偏差量化回测全集。`,
+    c1Title: "1 · 五层纯 AI 台湾硬件脉冲（等权中位数为主信号）",
+    c1Desc: "等权中位数防止巨头（台积电、鸿海、台达）淹没纯 AI 瓶颈；支持一键切换月环比 MoM、IFRS 去重美元同比与春节合并口径。",
+    c2Title: "2 · 非 HBM 存储月环比分化与 29 支个股下钻",
+    c2Desc: "直接对比台湾 DRAM 晶圆厂 vs 闪存主控/模组的月环比拐点，或任选 29 支个股查看 USD YoY 与 MoM。",
+    c3Title: "3 · 双时态 SEC XBRL 季度锚点与随机游走基准对照",
+    c3Desc: "严格使用初次申报值（隔离后期重述）并对 14 周财季做 91 天标准化；领先天数按 10-Q/K 口径计算（8-K 业绩发布更早）。",
+    c4Title: "4 · 自动化数据工程审计抓包",
+    c4Desc: "量化台湾硬件月报最常见的两大陷阱：春节错位导致的 1–2 月单月 YoY 失真，以及 BIS 台币/美元汇率平移水分。",
+    tblTitle: () => `5 · 最新月份 29 支全截面成绩单（${D.meta.latest_ym}，含环比与季节性）`,
+    tblDesc: "按美元同比排序，同屏展示美元月环比 MoM 及相对近 5 年同月季节性中位数的超预期幅度。",
+    auditTitle: "加固版审计日志、口径边界与防错护栏",
+    auditDesc: "每次构建强制核验主键、纬创/纬颖 IFRS 去重、台湾法定节假日日历、SEC 重述隔离与确定性哈希幂等。",
+    foot: "由 Ryan H. (@ryanh_notes) 维护 · MIT（代码）+ CC BY 4.0（数据集）· 数据源自 TWSE/MOPS、BIS WS_XRU（BIS 不背书）、SEC EDGAR · 不构成投资建议。",
+    allLayers: "全部 5 层（29 支标的）",
+    memOpt: "★ 存储环比分化：非 HBM DRAM 厂 vs 闪存主控/模组",
+  }
+};
+
+function renderKPIs() {
+  const ll = D.latest_layers;
+  const b4 = D.big4_quarterly[D.big4_quarterly.length - 1];
+  const muAcc = D.nowcasts.mu_rev_accel;
+  const b4Lvl = D.nowcasts.big4_capex_levels;
+  const live = D.live_nowcast;
+  const isZh = lang === "zh";
+
+  const cards = [
+    {
+      cls: "",
+      label: isZh ? `29 支等权中位同比 (${D.meta.latest_ym})` : `All-29 EW Median YoY (${D.meta.latest_ym})`,
+      val: `${fmtPct(ll.all_29_dedup.ew_median_usd_yoy_pct)}`,
+      sub: isZh
+        ? `月环比 ${fmtPct(ll.all_29_dedup.ew_median_usd_mom_pct)} · IFRS 去重月营收 $${(ll.all_29_dedup.rev_usd_m / 1000).toFixed(1)}B（消除 $${(D.ifrs_double_count_avoided_usd_m / 1000).toFixed(2)}B 并表重复）`
+        : `MoM ${fmtPct(ll.all_29_dedup.ew_median_usd_mom_pct)} · IFRS Dedup $${(ll.all_29_dedup.rev_usd_m / 1000).toFixed(1)}B/mo (removed $${(D.ifrs_double_count_avoided_usd_m / 1000).toFixed(2)}B overlap)`
+    },
+    {
+      cls: "teal",
+      label: isZh ? "纯服务器芯片与 AI ASIC (Layer 2)" : "Pure Server Silicon & AI ASIC (L2)",
+      val: fmtPct(ll.server_asic.ew_median_usd_yoy_pct),
+      sub: isZh
+        ? `美元加权 ${fmtPct(ll.server_asic.usd_yoy_pct)} · 已剔除联发科手机稀释，聚焦信骅/世芯/创意`
+        : `USD-wt ${fmtPct(ll.server_asic.usd_yoy_pct)} · Zero smartphone dilution (ASPEED, Alchip-KY, GUC)`
+    },
+    {
+      cls: "crimson",
+      label: isZh ? `存储链月环比分化 (${D.meta.latest_ym} MoM)` : `Memory Sequential Split (${D.meta.latest_ym} MoM)`,
+      val: `${fmtPct(ll.memory_dram_fabs.ew_median_usd_mom_pct)} vs ${fmtPct(ll.memory_nand_ctrl_module.ew_median_usd_mom_pct)}`,
+      sub: isZh
+        ? `DRAM 晶圆厂持稳 (${fmtPp(ll.memory_dram_fabs.ew_median_mom_vs_5y_pp)} vs 5Y)；闪存主控/模组已转弱 (${fmtPp(ll.memory_nand_ctrl_module.ew_median_mom_vs_5y_pp)} vs 5Y)`
+        : `DRAM fabs steady (${fmtPp(ll.memory_dram_fabs.ew_median_mom_vs_5y_pp)} vs 5Y); NAND ctrl/module cracked (${fmtPp(ll.memory_nand_ctrl_module.ew_median_mom_vs_5y_pp)} vs 5Y)`
+    },
+    {
+      cls: "green",
+      label: isZh ? "美光 (MU) 平稳拐点 ΔYoY vs 随机游走" : "Micron (MU) ΔYoY Inflection vs RW",
+      val: `R² vs RW ${muAcc.r2_vs_rw >= 0 ? "+" : ""}${muAcc.r2_vs_rw.toFixed(3)}`,
+      sub: isZh
+        ? `MAE ${muAcc.oos_mae_pp} vs RW ${muAcc.rw_mae_pp} pp (DM t=${muAcc.dm_t_stat}) · 动态窗口 ${live.mu_months_window.join("+")} 隐含 ${fmtPp(live.mu_accel_delta_pred_pp)}`
+        : `MAE ${muAcc.oos_mae_pp} vs RW ${muAcc.rw_mae_pp} pp (DM t=${muAcc.dm_t_stat}) · Rolling ${live.mu_months_window.join("+")} implies ${fmtPp(live.mu_accel_delta_pred_pp)}`
+    },
+    {
+      cls: "ochre",
+      label: isZh ? `美股四大云厂季度投入 (${b4.calendar_qtr})` : `U.S. Big-4 CapEx + Leases (${b4.calendar_qtr})`,
+      val: `$${b4.total_capex_usd_b.toFixed(1)}B/qtr`,
+      sub: isZh
+        ? `现金 $${b4.cash_capex_usd_b.toFixed(1)}B (${fmtPct(b4.cash_capex_yoy_pct)}) + 融资租赁 $${b4.finance_leases_usd_b.toFixed(1)}B (SEC XBRL)`
+        : `Cash $${b4.cash_capex_usd_b.toFixed(1)}B (${fmtPct(b4.cash_capex_yoy_pct)}) + Finance Leases $${b4.finance_leases_usd_b.toFixed(1)}B (SEC XBRL)`
+    },
+    {
+      cls: "",
+      label: isZh ? "Big-4 CapEx PIT 对照随机游走" : "Big-4 CapEx PIT vs Random Walk",
+      val: `R² vs RW ${b4Lvl.r2_vs_rw >= 0 ? "+" : ""}${b4Lvl.r2_vs_rw.toFixed(3)}`,
+      sub: isZh
+        ? `CT R²=${b4Lvl.oos_r2_ct.toFixed(3)} vs RW ${b4Lvl.rw_oos_r2_ct.toFixed(3)} (${b4Lvl.median_lead_days}d 至 10-Q/K) · NVDA 负对照实时预测已禁用`
+        : `CT R²=${b4Lvl.oos_r2_ct.toFixed(3)} vs RW ${b4Lvl.rw_oos_r2_ct.toFixed(3)} (${b4Lvl.median_lead_days}d to 10-Q/K) · NVDA live suppressed`
+    }
+  ];
+  document.getElementById("kpiGrid").innerHTML = cards.map(c => `
+    <div class="kpi ${c.cls}"><div class="kpi-label">${c.label}</div><div class="kpi-val">${c.val}</div><div class="kpi-sub">${c.sub}</div></div>
+  `).join("");
+}
+
+function renderChart1() {
+  const yms = [...new Set(D.layer_indices.filter(r => r.fiscal_ym >= "2019-03").map(r => r.fiscal_ym))].sort();
+  const datasets = D.layers.map(layer => {
+    const map = Object.fromEntries(D.layer_indices.filter(r => r.group_id === layer.id).map(r => [r.fiscal_ym, r[c1Metric]]));
+    return {
+      label: lang === "zh" ? layer.label_zh : layer.short_en,
+      data: yms.map(ym => map[ym] ?? null),
+      borderColor: layer.color,
+      backgroundColor: layer.color,
+      borderWidth: (layer.id === "memory_ex_hbm" || layer.id === "server_asic" || layer.id === "ai_server_odm") ? 2.4 : 1.8,
+      pointRadius: 0,
+      pointHoverRadius: 4,
+      tension: 0.15,
+    };
+  });
+  if (charts.c1) charts.c1.destroy();
+  charts.c1 = new Chart(document.getElementById("chartLayers"), {
+    type: "line",
+    data: { labels: yms, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: { legend: { position: "top" } },
+      scales: { x: { ticks: { maxTicksLimit: 12 } }, y: { ticks: { callback: v => `${v}%` }, grid: { color: "#e5e7eb" } } }
+    }
+  });
+  const ll = D.latest_layers;
+  document.getElementById("c1Callout").textContent = lang === "zh"
+    ? `${D.meta.latest_ym} 等权中位数：非 HBM 存储 ${fmtPct(ll.memory_ex_hbm.ew_median_usd_yoy_pct)}（但环比已转负 ${fmtPct(ll.memory_ex_hbm.ew_median_usd_mom_pct)}），纯服务器 BMC/ASIC ${fmtPct(ll.server_asic.ew_median_usd_yoy_pct)}，AI 机柜 ODM ${fmtPct(ll.ai_server_odm.ew_median_usd_yoy_pct)}（环比 ${fmtPct(ll.ai_server_odm.ew_median_usd_mom_pct)}）。`
+    : `${D.meta.latest_ym} Equal-Weighted Medians: Ex-HBM Memory ${fmtPct(ll.memory_ex_hbm.ew_median_usd_yoy_pct)} YoY (but ${fmtPct(ll.memory_ex_hbm.ew_median_usd_mom_pct)} MoM!), Pure BMC/ASIC ${fmtPct(ll.server_asic.ew_median_usd_yoy_pct)}, IFRS-dedup AI Rack ODMs ${fmtPct(ll.ai_server_odm.ew_median_usd_yoy_pct)} (${fmtPct(ll.ai_server_odm.ew_median_usd_mom_pct)} MoM).`;
+}
+
+function populatePickers() {
+  const sel = document.getElementById("tickerPicker");
+  const curVal = sel.value || "__memory_split__";
+  const opts = [`<option value="__memory_split__">${I18N[lang].memOpt}</option>`];
+  D.layers.forEach(l => {
+    opts.push(`<optgroup label="${lang === "zh" ? l.label_zh : l.label_en}">`);
+    D.tickers.filter(t => t.layer === l.id).forEach(t => {
+      opts.push(`<option value="${t.ticker}">${t.ticker} ${lang === "zh" ? `${t.name_zh} (${t.name_en})` : `${t.name_en} (${t.name_zh})`}</option>`);
+    });
+    opts.push("</optgroup>");
+  });
+  sel.innerHTML = opts.join("");
+  sel.value = curVal;
+
+  const lsel = document.getElementById("layerFilter");
+  const curL = lsel.value || "all";
+  lsel.innerHTML = `<option value="all">${I18N[lang].allLayers}</option>` +
+    D.layers.map(l => `<option value="${l.id}">${lang === "zh" ? l.label_zh : l.label_en}</option>`).join("");
+  lsel.value = curL;
+}
+
+function renderChart2() {
+  const val = document.getElementById("tickerPicker").value;
+  if (charts.c2) charts.c2.destroy();
+  if (val === "__memory_split__") {
+    const mem = D.memory_latest_sequential;
+    charts.c2 = new Chart(document.getElementById("chartDrill"), {
+      type: "bar",
+      data: {
+        labels: mem.map(m => `${m.name_en} (${m.ticker})`),
+        datasets: [
+          { label: lang === "zh" ? "美元月环比 MoM (%)" : "USD MoM (%)", data: mem.map(m => Number(m.usd_mom_pct)), backgroundColor: mem.map(m => Number(m.usd_mom_pct) < -2 ? "#b91c1c" : "#2f6b3a") },
+          { label: lang === "zh" ? "较 5 年同月季节性偏离 (pp)" : "MoM vs 5Y Seasonal Norm (pp)", data: mem.map(m => m.usd_mom_vs_5y_seasonal_pp === "" ? 0 : Number(m.usd_mom_vs_5y_seasonal_pp)), backgroundColor: "#94a3b8" }
+        ]
+      },
+      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { callback: v => `${v}` } } } }
+    });
+    document.getElementById("c2Callout").textContent = lang === "zh"
+      ? `环比提前显影（${D.meta.latest_ym}）：闪存主控/模组（威刚、群联）美元月环比已跌 ${fmtPct(D.latest_layers.memory_nand_ctrl_module.ew_median_usd_mom_pct)}（较 5 年季节性低 ${fmtPp(D.latest_layers.memory_nand_ctrl_module.ew_median_mom_vs_5y_pp)}），而标准型 DRAM 晶圆厂（南亚科、华邦电）环比仍稳在 ${fmtPct(D.latest_layers.memory_dram_fabs.ew_median_usd_mom_pct)}。`
+      : `Sequential Turning Point (${D.meta.latest_ym}): NAND controller/module suppliers (ADATA, Phison) already pulled back ${fmtPct(D.latest_layers.memory_nand_ctrl_module.ew_median_usd_mom_pct)} USD MoM (${fmtPp(D.latest_layers.memory_nand_ctrl_module.ew_median_mom_vs_5y_pp)} vs 5Y norm), while Ex-HBM DRAM fabs (Nanya, Winbond) held at ${fmtPct(D.latest_layers.memory_dram_fabs.ew_median_usd_mom_pct)}.`;
+  } else {
+    const tk = D.tickers.find(t => t.ticker === val);
+    const ser = D.ticker_series[val].filter(p => p.ym >= "2019-01");
+    charts.c2 = new Chart(document.getElementById("chartDrill"), {
+      type: "line",
+      data: {
+        labels: ser.map(p => p.ym),
+        datasets: [
+          { label: "USD YoY (%)", data: ser.map(p => p.usd_yoy), borderColor: LAYER_MAP[tk.layer].color, borderWidth: 2.2, pointRadius: 0, tension: 0.15 },
+          { label: "USD MoM (%)", data: ser.map(p => p.usd_mom), borderColor: "#94a3b8", borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0, tension: 0.15 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { x: { ticks: { maxTicksLimit: 10 } }, y: { ticks: { callback: v => `${v}%` } } } }
+    });
+    const last = ser[ser.length - 1];
+    document.getElementById("c2Callout").textContent = `${tk.ticker} ${tk.name_en} (${tk.name_zh}) — ${tk.role_en}. Latest (${last.ym}): $${last.usd_m.toFixed(1)}M | USD YoY ${fmtPct(last.usd_yoy)} | USD MoM ${fmtPct(last.usd_mom)}.`;
+  }
+}
+
+function renderChart3() {
+  if (charts.c3) charts.c3.destroy();
+  const live = D.live_nowcast;
+  if (c3View === "mu_accel") {
+    const nc = D.nowcasts.mu_rev_accel;
+    const labels = nc.oos_rows.map(r => r.calendar_qtr).concat([`${live.mu_target_cq}*`]);
+    const act = nc.oos_rows.map(r => r.actual_y).concat([null]);
+    const pred = nc.oos_rows.map(r => r.pred_y).concat([live.mu_accel_delta_pred_pp]);
+    const rw = labels.map(() => 0);
+    charts.c3 = new Chart(document.getElementById("chartSec"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          { label: lang === "zh" ? "实际美光 91d ΔYoY (pp)" : "Actual MU 91d ΔYoY (pp)", data: act, borderColor: "#18181b", borderWidth: 2.3, pointRadius: 3 },
+          { label: lang === "zh" ? "PIT 台股存储链预测 (含实时窗口)" : "PIT TW Memory Forecast (incl. Live)", data: pred, borderColor: "#b91c1c", borderDash: [5, 4], borderWidth: 2.2, pointRadius: 3.5 },
+          { label: lang === "zh" ? "随机游走基线 (ΔYoY = 0)" : "Naive RW Benchmark (ΔYoY = 0)", data: rw, borderColor: "#64748b", borderDash: [2, 3], borderWidth: 1.3, pointRadius: 0 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { y: { ticks: { callback: v => `${v} pp` } } } }
+    });
+    document.getElementById("c3Callout").textContent = lang === "zh"
+      ? `双时态平稳拐点检验 (${nc.n_oos} 季)：R² vs RW = ${nc.r2_vs_rw >= 0 ? "+" : ""}${nc.r2_vs_rw.toFixed(3)}，MAE ${nc.oos_mae_pp} vs RW ${nc.rw_mae_pp} pp（DM t=${nc.dm_t_stat}）。动态窗口 ${live.mu_months_window.join("+")} 隐含本季减速 ${fmtPp(live.mu_accel_delta_pred_pp)}。`
+      : `Bitemporal Stationary Inflection (${nc.n_oos} OOS qtrs): R² vs RW = ${nc.r2_vs_rw >= 0 ? "+" : ""}${nc.r2_vs_rw.toFixed(3)}, MAE ${nc.oos_mae_pp} vs RW ${nc.rw_mae_pp} pp (DM t=${nc.dm_t_stat}). Dynamic window ${live.mu_months_window.join("+")} implies ${fmtPp(live.mu_accel_delta_pred_pp)}.`;
+  } else if (c3View === "big4_lvl") {
+    const nc = D.nowcasts.big4_capex_levels;
+    const labels = nc.oos_rows.map(r => r.calendar_qtr).concat([`${live.target_cq}*`]);
+    const act = nc.oos_rows.map(r => r.actual_y).concat([null]);
+    const pred = nc.oos_rows.map(r => r.pred_y).concat([live.big4_ols_implied_yoy_pct]);
+    const rw = nc.oos_rows.map(r => r.rw_pred_y).concat([live.big4_rw_baseline_yoy_pct]);
+    charts.c3 = new Chart(document.getElementById("chartSec"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          { label: lang === "zh" ? "实际 Big-4 现金 CapEx YoY" : "Actual Big-4 Cash CapEx YoY", data: act, borderColor: "#18181b", borderWidth: 2.3, pointRadius: 3 },
+          { label: lang === "zh" ? "台股 AI 核心 PIT 预测" : "TW AI Core PIT OLS", data: pred, borderColor: "#2f6b3a", borderDash: [5, 4], borderWidth: 2.1, pointRadius: 3 },
+          { label: lang === "zh" ? "随机游走基线 (y_{t-1})" : "Naive RW (y_{t-1})", data: rw, borderColor: "#94a3b8", borderDash: [2, 3], borderWidth: 1.6, pointRadius: 0 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { y: { ticks: { callback: v => `${v}%` } } } }
+    });
+    document.getElementById("c3Callout").textContent = lang === "zh"
+      ? `诚实对照：Big-4 水平模型 CT OOS R² = ${nc.oos_r2_ct.toFixed(3)}，随机游走亦达 ${nc.rw_oos_r2_ct.toFixed(3)}（R² vs RW = +${nc.r2_vs_rw.toFixed(3)}，MAE ${nc.oos_mae_pp} vs ${nc.rw_mae_pp} pp，DM t=${nc.dm_t_stat}）。专用 ${live.horizon_months}M QTD (${live.months_available.join("+")}) 参考读数 ${fmtPct(live.big4_ols_implied_yoy_pct)}。`
+      : `Honest Benchmark: Big-4 levels CT OOS R² = ${nc.oos_r2_ct.toFixed(3)} vs Naive RW ${nc.rw_oos_r2_ct.toFixed(3)} (R² vs RW = +${nc.r2_vs_rw.toFixed(3)}, MAE ${nc.oos_mae_pp} vs ${nc.rw_mae_pp} pp, DM t=${nc.dm_t_stat}). Dedicated ${live.horizon_months}M QTD (${live.months_available.join("+")}) indicative read: ${fmtPct(live.big4_ols_implied_yoy_pct)}.`;
+  } else {
+    const b4 = D.big4_quarterly.filter(r => r.calendar_qtr >= "2019Q1");
+    charts.c3 = new Chart(document.getElementById("chartSec"), {
+      type: "bar",
+      data: {
+        labels: b4.map(r => r.calendar_qtr),
+        datasets: [
+          { label: lang === "zh" ? "现金 CapEx ($B)" : "Cash CapEx ($B)", data: b4.map(r => r.cash_capex_usd_b), backgroundColor: "#3b3b8f" },
+          { label: lang === "zh" ? "融资租赁 ROU 新增 ($B)" : "Finance Lease ROU ($B)", data: b4.map(r => r.finance_leases_usd_b), backgroundColor: "#b5651d" }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, ticks: { maxTicksLimit: 10 } }, y: { stacked: true, ticks: { callback: v => `$${v}B` } } } }
+    });
+    const last = b4[b4.length - 1];
+    document.getElementById("c3Callout").textContent = `${last.calendar_qtr}: $${last.total_capex_usd_b.toFixed(1)}B total ($${last.cash_capex_usd_b.toFixed(1)}B cash CapEx + $${last.finance_leases_usd_b.toFixed(1)}B finance-lease ROU additions, SEC XBRL reconciled).`;
+  }
+}
+
+function renderChart4() {
+  if (charts.c4) charts.c4.destroy();
+  if (c4View === "cny") {
+    const cny = D.cny_audit_rows;
+    const worst = cny.reduce((a, b) => b.max_distortion_pp > a.max_distortion_pp ? b : a);
+    charts.c4 = new Chart(document.getElementById("chartAudit"), {
+      type: "bar",
+      data: {
+        labels: cny.map(r => String(r.year)),
+        datasets: [
+          { label: lang === "zh" ? "单看 1 月 YoY" : "Naive Jan YoY", data: cny.map(r => r.jan_yoy_pct), backgroundColor: "#93c5fd" },
+          { label: lang === "zh" ? "单看 2 月 YoY" : "Naive Feb YoY", data: cny.map(r => r.feb_yoy_pct), backgroundColor: "#fca5a5" },
+          { label: lang === "zh" ? "1+2 月合并审计 YoY" : "Audited Jan+Feb Pooled YoY", data: cny.map(r => r.pooled_yoy_pct), backgroundColor: "#3b3b8f" }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { ticks: { callback: v => `${v}%` } } } }
+    });
+    document.getElementById("c4Callout").textContent = lang === "zh"
+      ? `春节错位审计：${worst.year} 年单看 1 月 (${fmtPct(worst.jan_yoy_pct)}) 与 2 月 (${fmtPct(worst.feb_yoy_pct)}) 偏离 1+2 月合并真实增速 (${fmtPct(worst.pooled_yoy_pct)}) 最高达 ${worst.max_distortion_pp.toFixed(1)} pp。`
+      : `CNY Trap Audit: In ${worst.year}, naive single-month Jan (${fmtPct(worst.jan_yoy_pct)}) vs Feb (${fmtPct(worst.feb_yoy_pct)}) diverged up to ${worst.max_distortion_pp.toFixed(1)} pp from Jan+Feb pooled growth (${fmtPct(worst.pooled_yoy_pct)}).`;
+  } else {
+    const pts = D.layer_indices.filter(r => r.group_id === "all_29_dedup" && r.fiscal_ym >= "2019-01" && r.fx_wedge_pp !== null);
+    const ext = D.fx_wedge_extremes;
+    charts.c4 = new Chart(document.getElementById("chartAudit"), {
+      type: "line",
+      data: {
+        labels: pts.map(p => p.fiscal_ym),
+        datasets: [{ label: lang === "zh" ? "汇率平移差 (TWD YoY − USD YoY, pp)" : "FX Wedge (TWD YoY − USD YoY, pp)", data: pts.map(p => p.fx_wedge_pp), borderColor: "#b5651d", backgroundColor: "rgba(181,101,29,0.16)", fill: true, borderWidth: 2, pointRadius: 0 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { maxTicksLimit: 10 } }, y: { ticks: { callback: v => `${v} pp` } } } }
+    });
+    document.getElementById("c4Callout").textContent = lang === "zh"
+      ? `BIS 汇率审计：新台币贬值曾在 ${ext.max_twd_depreciation_tailwind.fiscal_ym} 虚增台币同比 ${ext.max_twd_depreciation_tailwind.wedge_pp.toFixed(1)} pp；升值曾在 ${ext.max_twd_appreciation_headwind.fiscal_ym} 压低 ${ext.max_twd_appreciation_headwind.wedge_pp.toFixed(1)} pp。`
+      : `BIS FX Audit: TWD depreciation boosted TWD YoY by up to ${ext.max_twd_depreciation_tailwind.wedge_pp.toFixed(1)} pp (${ext.max_twd_depreciation_tailwind.fiscal_ym}), while TWD strength shaved ${ext.max_twd_appreciation_headwind.wedge_pp.toFixed(1)} pp (${ext.max_twd_appreciation_headwind.fiscal_ym}).`;
+  }
+}
+
+function renderScorecard() {
+  const filt = document.getElementById("layerFilter").value;
+  const rows = D.latest_tickers.filter(r => filt === "all" || r.layer === filt);
+  document.getElementById("scorecardBody").innerHTML = rows.map(r => {
+    const l = LAYER_MAP[r.layer];
+    const mCls = Number(r.usd_mom_pct) >= 0 ? "pos" : "neg";
+    const yCls = Number(r.usd_yoy_pct) >= 0 ? "pos" : "neg";
+    return `<tr>
+      <td><strong>${r.ticker}</strong> ${lang === "zh" ? r.name_zh : r.name_en}</td>
+      <td><span class="layer-dot" style="background:${l.color}"></span>${lang === "zh" ? l.label_zh.slice(0, 8) : l.short_en}</td>
+      <td class="num">${Number(r.rev_usd_m).toFixed(1)}</td>
+      <td class="num ${mCls}">${fmtPct(r.usd_mom_pct)}</td>
+      <td class="num">${fmtPp(r.usd_mom_vs_5y_seasonal_pp)}</td>
+      <td class="num ${yCls}">${fmtPct(r.usd_yoy_pct)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderAuditCards() {
+  const a = D.audit_summary;
+  const isZh = lang === "zh";
+  const items = [
+    {
+      cls: "",
+      title: isZh ? "IFRS 10 并表去重 & IPO 隔离" : "IFRS 10 De-Consolidation & Pre-IPO Hygiene",
+      body: isZh
+        ? `自动派生 3231_EX_6669 (纬创 − 纬颖)，最新单月消除 $${(D.ifrs_double_count_avoided_usd_m/1000).toFixed(2)}B 重复记账；纬颖 14 条 IPO 前记录已隔离出历史组合。`
+        : `Derived 3231_EX_6669 (Wistron − Wiwynn), removing $${(D.ifrs_double_count_avoided_usd_m/1000).toFixed(2)}B/mo of IFRS consolidation overlap; excluded 14 pre-IPO Wiwynn rows (<2019-03).`
+    },
+    {
+      cls: "warn",
+      title: isZh ? "双时态 SEC 重述隔离 & 14 周标准化" : "Bitemporal SEC PIT & 14-Week Normalization",
+      body: isZh
+        ? `隔离 ${a.sec_restatements} 笔后期财报重述（回测严格用初次申报值）；标准化 ${a.sec_14w_quarters.length} 个 98 天财季 (${a.sec_14w_quarters.join(", ")})；年度求和误差仅 ${a.sec_max_recon_err_pct.toFixed(4)}%。`
+        : `Isolated ${a.sec_restatements} historical SEC restatements (PIT uses strictly first_filed values); normalized ${a.sec_14w_quarters.length} 14-week quarters (${a.sec_14w_quarters.join(", ")}); max FY recon error ${a.sec_max_recon_err_pct.toFixed(4)}%.`
+    },
+    {
+      cls: "",
+      title: isZh ? "台湾法定节假日日历 & KY/OTC 全覆盖" : "Taiwan Holiday Deadlines & KY/OTC Coverage",
+      body: isZh
+        ? `内置 2018–2027 双十节/春节/端午顺延日历，零 10 月 10 日误标；覆盖国内上市 (_0)、KY 外国发行人 (_1，世芯/贸联) 与 OTC，检测出 ${a.tw_yoy_flags} 条 MOPS 基期重述。`
+        : `Holiday-adjusted deadlines (National Day Oct 10, CNY, Dragon Boat 2018–2027); extracts domestic (_0), foreign KY (_1: Alchip, BizLink), and OTC; flagged ${a.tw_yoy_flags} MOPS base restatements.`
+    },
+    {
+      cls: "warn",
+      title: isZh ? "诚实边界声明（非全亚洲 / 非回测全集）" : "Honest Scope Boundaries (Ex-Korea HBM)",
+      body: isZh
+        ? `100% 台湾法定披露（不含韩国 SK 海力士/三星 HBM 与日本设备）；29 支精选标的定位为主观基本面监控面板，而非无幸存者偏差的量化选股回测全集；NVDA 负对照实时预测已禁用。`
+        : `100% Taiwan statutory filings (excludes Korea HBM & Japan SPE); curated 29-ticker discretionary monitor—not a survivorship-free quant backtest index; failed NVDA negative control live forecast suppressed.`
+    }
+  ];
+  document.getElementById("auditGrid").innerHTML = items.map(it => `<div class="audit-item ${it.cls}"><strong>${it.title}</strong>${it.body}</div>`).join("");
+}
+
+function renderAll() {
+  const t = I18N[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+  document.getElementById("langToggle").textContent = t.toggle;
+  document.getElementById("seriesText").textContent = t.series;
+  document.getElementById("companionLink").textContent = t.companion;
+  document.getElementById("pillVerified").textContent = t.verified;
+  document.getElementById("pillVersion").textContent = `${D.meta.version} · #${D.meta.content_sha256}`;
+  document.getElementById("pillSpan").textContent = `${D.meta.ym_min} → ${D.meta.latest_ym}`;
+  document.getElementById("pillRows").textContent = `${D.meta.tw_rows.toLocaleString()} TW + ${D.meta.us_rows} SEC`;
+  document.getElementById("pageTitle").textContent = t.title;
+  document.getElementById("pageSub").textContent = t.sub();
+  document.getElementById("c1Title").textContent = t.c1Title;
+  document.getElementById("c1Desc").textContent = t.c1Desc;
+  document.getElementById("c2Title").textContent = t.c2Title;
+  document.getElementById("c2Desc").textContent = t.c2Desc;
+  document.getElementById("c3Title").textContent = t.c3Title;
+  document.getElementById("c3Desc").textContent = t.c3Desc;
+  document.getElementById("c4Title").textContent = t.c4Title;
+  document.getElementById("c4Desc").textContent = t.c4Desc;
+  document.getElementById("tblTitle").textContent = t.tblTitle();
+  document.getElementById("tblDesc").textContent = t.tblDesc;
+  document.getElementById("auditTitle").textContent = t.auditTitle;
+  document.getElementById("auditDesc").textContent = t.auditDesc;
+  document.getElementById("footLeft").textContent = t.foot;
+
+  populatePickers();
+  renderKPIs();
+  renderChart1();
+  renderChart2();
+  renderChart3();
+  renderChart4();
+  renderScorecard();
+  renderAuditCards();
+}
+
+document.getElementById("langToggle").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; renderAll(); });
+document.querySelectorAll("#c1Mode button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#c1Mode button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    c1Metric = btn.dataset.mode;
+    renderChart1();
+  });
+});
+document.getElementById("tickerPicker").addEventListener("change", renderChart2);
+document.querySelectorAll("#c3Mode button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#c3Mode button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    c3View = btn.dataset.mode;
+    renderChart3();
+  });
+});
+document.querySelectorAll("#c4Mode button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#c4Mode button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    c4View = btn.dataset.mode;
+    renderChart4();
+  });
+});
+document.getElementById("layerFilter").addEventListener("change", renderScorecard);
+
+renderAll();
+</script>
+</body>
+</html>

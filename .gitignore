@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.venv/
+*.tmp
+
+# Rendered binary deliverables are compiled cleanly by CI (Job 2) and served
+# live on GitHub Pages — keeping git `main` 100% text-diffable with zero binary bloat.
+reports/figures/*.png
+reports/figures/*.svg
+reports/*.pdf
+site/*.pdf
+site/og_preview.png
+data/silver/*.parquet
+data/gold/*.parquet

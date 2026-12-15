@@ -1,0 +1,708 @@
+{
+  "config_sha256": "7b6029d4a27b7dfd4a69d322e6d3e33bb9bc8847a0779e40c5ab8adc0cefbaf1",
+  "derived_hashes": {
+    "data/gold/layer_indices.csv": "2ea2d8bae15105f5d15a25c5831052a080ca81c245dedce7446b8caf8c2f0f94",
+    "data/gold/nowcast_pit_backtest.csv": "bbf35661d3143abe95226d613883313165fc8f5e54971d23d0a85a31420167ed",
+    "data/silver/taiwan_monthly_panel.csv": "11e06541d43215af51572a15a549434555fb4f191f8fd497b7132a6609db5c37",
+    "data/silver/us_sec_quarterly_panel.csv": "7a4e9354e0a0515c2e35383bf27725624b2c5e28e9ec6d6cc9a4e2216a6d149e"
+  },
+  "files": {
+    "data/bronze/bis_fx_twd_usd.csv": {
+      "bytes": 4312,
+      "rows": 107,
+      "sha256": "ea3cc7db60a72b99b80f27d2956e87bf74af0d5d5c5176b3a5c0c8e12a5683b0",
+      "source_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/M.TW.TWD.A?startPeriod=2018-01&format=csv"
+    },
+    "data/bronze/mops_raw/mops_2018_01.csv": {
+      "bytes": 4941,
+      "rows": 28,
+      "sha256": "62a14531b04b7435a9fd99d84d814584b4020ec7cfea8744755e19d1c39db371",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_1_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_02.csv": {
+      "bytes": 5024,
+      "rows": 28,
+      "sha256": "737b3d672eb7c296095bd11b3f421417773e11d3927171eb33a031f5506fc62c",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_2_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_03.csv": {
+      "bytes": 4930,
+      "rows": 28,
+      "sha256": "fcb788073e4e282e69d6feb75f72be6890a0e09060f74342cad28c85238bf326",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_3_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_04.csv": {
+      "bytes": 5124,
+      "rows": 29,
+      "sha256": "8909934ffab3a82e762f6f2e731595881ce2c8d0faf524cd821cc64d807bed20",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_4_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_05.csv": {
+      "bytes": 5237,
+      "rows": 29,
+      "sha256": "e49f324357e0776a36161a4a68a1f2eebfdb94e536292666538725e357145892",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_5_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_06.csv": {
+      "bytes": 5162,
+      "rows": 29,
+      "sha256": "2f9b42d401e29c61917ce22dd6cd70e5404192dc11c66a7222cea57f3e2b7ec6",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_6_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_07.csv": {
+      "bytes": 5163,
+      "rows": 29,
+      "sha256": "88f0b5d744c0cf024f6198c6040f951ffe77dd5be153822e05f6f6d66bada786",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_7_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_08.csv": {
+      "bytes": 5163,
+      "rows": 29,
+      "sha256": "cbaeec4628767af80a91b056beeabad7f83fce64d021647fcbafcf425534d665",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_8_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_09.csv": {
+      "bytes": 5247,
+      "rows": 29,
+      "sha256": "0e62b6d2eca0ed6dbd4f692ea9dea87cfa360d6a42fc63b926680a918c0b6823",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_9_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_10.csv": {
+      "bytes": 5123,
+      "rows": 29,
+      "sha256": "f2c01b3a418357365e73827c16ec6c40b0d4101b8e5dec807ba5b3145cdf8b7e",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_10_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_11.csv": {
+      "bytes": 5149,
+      "rows": 29,
+      "sha256": "7a1cb097888256ae60d5348761a9952cf6744ac6b382459fba71b5c68c5481a9",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_11_1.html"
+    },
+    "data/bronze/mops_raw/mops_2018_12.csv": {
+      "bytes": 5186,
+      "rows": 29,
+      "sha256": "804d93a2544f1ddf00e92ed4a35c0f26df4f4e0ae56280076bd7e93285dbbb5f",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_107_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_107_12_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_01.csv": {
+      "bytes": 4972,
+      "rows": 29,
+      "sha256": "1b22b80b71a3693b015d94f02f43a6fe0946beb0cfddb8830492962e953562a3",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_1_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_02.csv": {
+      "bytes": 4895,
+      "rows": 29,
+      "sha256": "7b365364a4202f560431ad5028cbdf0ca82e3f9cc47a5de9498c776b5c87a3d1",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_2_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_03.csv": {
+      "bytes": 4950,
+      "rows": 29,
+      "sha256": "f3b6b33cee5a0619c35763498a7370c73158e46b89a8e5cb5c38c84fb7e8cdfc",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_3_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_04.csv": {
+      "bytes": 5072,
+      "rows": 29,
+      "sha256": "59dc6bd15f9cb532ff05ca739903731f5077805c0137f0697b4c5b15e67449ce",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_4_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_05.csv": {
+      "bytes": 5016,
+      "rows": 29,
+      "sha256": "ac0817e8ce9d703eb66ce8a3bfcb902fad022f9613dafc34d616b7dbb4c0d796",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_5_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_06.csv": {
+      "bytes": 5018,
+      "rows": 29,
+      "sha256": "96f646c4c4551d2b51caafb001ace3cebad9631df81eff51ebccd7461a674004",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_6_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_07.csv": {
+      "bytes": 5083,
+      "rows": 29,
+      "sha256": "346586ebf5de21219e51d88c3bcbc36a6b99ac12f73779fd1da5f2a6bb539fee",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_7_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_08.csv": {
+      "bytes": 5139,
+      "rows": 29,
+      "sha256": "245325f4c37ce7f37abc54ae998cd1245bd4ba285ef8fbf307d09848aa3e032d",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_8_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_09.csv": {
+      "bytes": 5340,
+      "rows": 29,
+      "sha256": "c5df37551972dc02ecf6a8b36a9ae7bf432dd0c6022307494b04e8c4ecca8042",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_9_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_10.csv": {
+      "bytes": 5286,
+      "rows": 29,
+      "sha256": "4e3e6c8c3c01c7926a037131b00ccb522365e3bb5359c19328826f212e5be243",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_10_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_11.csv": {
+      "bytes": 5185,
+      "rows": 29,
+      "sha256": "894686994b781c3fc7853e21a52c7244918d7197a2217421025d15a004a5171a",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_11_1.html"
+    },
+    "data/bronze/mops_raw/mops_2019_12.csv": {
+      "bytes": 5296,
+      "rows": 29,
+      "sha256": "c5bdff472f18076f87588c8b69bc26ee510046144f48e9207ce57187593c1c10",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_108_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_108_12_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_01.csv": {
+      "bytes": 4859,
+      "rows": 29,
+      "sha256": "54739823868816c186d272d6663b96a17cbe70db5f0f391fbb54ad080d452e76",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_1_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_02.csv": {
+      "bytes": 5329,
+      "rows": 29,
+      "sha256": "a0904841e55866bdc1fb3e7c49498b5d7ebd754fc8e8305e0e6ef1abfd2906f8",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_2_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_03.csv": {
+      "bytes": 5069,
+      "rows": 29,
+      "sha256": "01f97dd2865af540edc22cf338ca1c5a1563bbb2c549407df4922a0e0e14e75b",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_3_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_04.csv": {
+      "bytes": 5223,
+      "rows": 29,
+      "sha256": "b34b78b2d7e551c519b78797f5a2e5bb9435be0806926cc44c370d48d2cfd3f9",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_4_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_05.csv": {
+      "bytes": 5264,
+      "rows": 29,
+      "sha256": "79789a24112d6b46403fc066e81525a3aad1a9255da32926a9b52027742db21f",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_5_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_06.csv": {
+      "bytes": 5179,
+      "rows": 29,
+      "sha256": "3af0d64a527fe7e53cd63f578917bfde5a975f01eb0bc424d04a88a78cf6780e",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_6_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_07.csv": {
+      "bytes": 5052,
+      "rows": 29,
+      "sha256": "138d2c4090204d84a1811a52e394f388f113db5ec8519e38b11bb4dd86faa7fd",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_7_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_08.csv": {
+      "bytes": 4993,
+      "rows": 29,
+      "sha256": "69105660d849e794365c510abef105cb39c46e08577ec3d1f8c1365a40a1ea70",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_8_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_09.csv": {
+      "bytes": 5457,
+      "rows": 29,
+      "sha256": "19d2c94e9dd79f3245e633de322dfa0b2e36792e9a9807d2ec4c31d4dba4321c",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_9_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_10.csv": {
+      "bytes": 5243,
+      "rows": 29,
+      "sha256": "d6dfaf25df913f105b790d5f256ce406eab325e6f090dc41b8aeecdcc5c5b733",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_10_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_11.csv": {
+      "bytes": 5260,
+      "rows": 29,
+      "sha256": "b608090ff02e4c51d9abcc79999266cf5f2611256d24b28f7be69278d7c4f027",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_11_1.html"
+    },
+    "data/bronze/mops_raw/mops_2020_12.csv": {
+      "bytes": 5271,
+      "rows": 29,
+      "sha256": "d66c9d4642faea3dcb380cf3dc3a2f43c9144a0983d36b2ccbfba80c489eea9a",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_109_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_109_12_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_01.csv": {
+      "bytes": 5300,
+      "rows": 29,
+      "sha256": "9b1f60d700b266f4a43421a458e8191398579c89c9a60ca5731f6a1a22e21672",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_1_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_02.csv": {
+      "bytes": 5553,
+      "rows": 29,
+      "sha256": "04fc595ec08e88240fbd203d7b0a9c2161c07edb15c35318a33e1dbd665d3187",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_2_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_03.csv": {
+      "bytes": 5485,
+      "rows": 29,
+      "sha256": "77db5549d14e14acec8e5cf74a3831498cfa8f3bc383aa3e111035b351aacf5b",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_3_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_04.csv": {
+      "bytes": 5302,
+      "rows": 29,
+      "sha256": "7230ae1692653e167b31b7d4a8094f0151ef6bb2adb743b1e51d3a9ffbacc240",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_4_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_05.csv": {
+      "bytes": 5311,
+      "rows": 29,
+      "sha256": "20f575c368da227b6bc6c675ad906c364fc96741601666ff40565f137ae255a3",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_5_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_06.csv": {
+      "bytes": 5510,
+      "rows": 29,
+      "sha256": "556499cfb0a046c4d3ed1408b70157299bf7b84859e1621d3f1c0355f9b79420",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_6_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_07.csv": {
+      "bytes": 5578,
+      "rows": 29,
+      "sha256": "7ec21167ccaa36db0a1a15435b02929d0ac7403a21d95a6c465a5f95816efeb9",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_7_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_08.csv": {
+      "bytes": 5368,
+      "rows": 29,
+      "sha256": "d684aef6a175267cbb1ee9a552121dcef44f273c3c9045e1b8f4f643baa10510",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_8_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_09.csv": {
+      "bytes": 5331,
+      "rows": 29,
+      "sha256": "6ba78c14d07d24b563258c7488136fd91ba1f1c1eb29e67f89209755409d0656",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_9_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_10.csv": {
+      "bytes": 5554,
+      "rows": 29,
+      "sha256": "df221aae41704201a435bd84347c7753cb7f3d638a85408bd3e514a89c9ebbab",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_10_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_11.csv": {
+      "bytes": 5499,
+      "rows": 29,
+      "sha256": "227ad370da754f6e3053f20187e0a81829bc9331efc50f1f7e8456053db70590",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_11_1.html"
+    },
+    "data/bronze/mops_raw/mops_2021_12.csv": {
+      "bytes": 5117,
+      "rows": 29,
+      "sha256": "17282fc6b57fb81640404885b1358a54388ea0b703acea2a2d677c65aabcba63",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_110_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_110_12_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_01.csv": {
+      "bytes": 5003,
+      "rows": 29,
+      "sha256": "143fd04bacc789a348bb2aaf495c131badd6655af858e67e9d2d8ef423a51300",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_1_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_02.csv": {
+      "bytes": 4991,
+      "rows": 29,
+      "sha256": "a5af6fdcd958bfd07baaf6744d97ebb71392d1b47fec852ef35be5ff573c385b",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_2_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_03.csv": {
+      "bytes": 5067,
+      "rows": 29,
+      "sha256": "8f395ad33b145c126328c8444b7a9ce579903764ef81db90c9925ab932918d59",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_3_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_04.csv": {
+      "bytes": 5074,
+      "rows": 29,
+      "sha256": "4cf7c66058289892b9bda5a4aa8e080540c8e88918e604eb25a108aa78371a5a",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_4_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_05.csv": {
+      "bytes": 5229,
+      "rows": 29,
+      "sha256": "64afa6a0d193f39564fd599e455ba79577550d15618e5d1659ae47e9071e6636",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_5_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_06.csv": {
+      "bytes": 5144,
+      "rows": 29,
+      "sha256": "bd8827dda0ca212c7b24e5de17e998dcc05feb12aa5ab7e0159ac25e219350ad",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_6_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_07.csv": {
+      "bytes": 5140,
+      "rows": 29,
+      "sha256": "e34f74ac0a2408f3606a83cfb1e5238d8fb53c5e81efae7492e35b8a7b484c31",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_7_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_08.csv": {
+      "bytes": 5218,
+      "rows": 29,
+      "sha256": "00472a6d8a527b66f17ae8134e712ceee5b557f09f94e47a7958cba606d2c433",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_8_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_09.csv": {
+      "bytes": 5225,
+      "rows": 29,
+      "sha256": "f0ac9e934bf440c9c820e89eb63aa87cd2d6cdc6ce84b6f7ef10ef9631d5c348",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_9_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_10.csv": {
+      "bytes": 5298,
+      "rows": 29,
+      "sha256": "3b6e4c15d87eac4827684d331ec8d6285aa44cb72634965435e8966ce54a103f",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_10_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_11.csv": {
+      "bytes": 5247,
+      "rows": 29,
+      "sha256": "68ddc280322ff1f73de21c830141e5bf08e873773369e34fad43ab3964124c86",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_11_1.html"
+    },
+    "data/bronze/mops_raw/mops_2022_12.csv": {
+      "bytes": 5303,
+      "rows": 29,
+      "sha256": "123e552bab41a04c3a64c66e886f0401daaf04c68a42172e3d4d954595df0c1d",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_111_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_111_12_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_01.csv": {
+      "bytes": 5138,
+      "rows": 29,
+      "sha256": "1ed7a6d923d1c245e3a6b02f00161d319352b32273572d57a207948b0d9178c7",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_1_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_02.csv": {
+      "bytes": 5207,
+      "rows": 29,
+      "sha256": "194a286e1547669ec9e04a7748abbae304153a2efeefeca03b5b914838aa22ba",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_2_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_03.csv": {
+      "bytes": 5112,
+      "rows": 29,
+      "sha256": "97fab0a509cedbb55a1dc18e0fbe835a5f0cca53e1e3e9f36f905b64a0b0a6d4",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_3_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_04.csv": {
+      "bytes": 5136,
+      "rows": 29,
+      "sha256": "c63c5b058a7885df0b6d9213683babaa24cf27a4daa475d46236482f514f56ca",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_4_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_05.csv": {
+      "bytes": 5219,
+      "rows": 29,
+      "sha256": "d6f32caac77126e7c413e02f5d6ceefff7a74dd54ab4c518c9bfb3e9f18d3329",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_5_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_06.csv": {
+      "bytes": 5233,
+      "rows": 29,
+      "sha256": "a6f46dbde663750338a02fae679d404553057809c05ebce3df97b89711855583",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_6_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_07.csv": {
+      "bytes": 5130,
+      "rows": 29,
+      "sha256": "1ee378a942893969ebfd7c443cc6c79a128850b716e8b900592d8b399334287d",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_7_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_08.csv": {
+      "bytes": 5107,
+      "rows": 29,
+      "sha256": "c7f36388b7219b3e22e3b1ca38c93a28fa2d96701588a41df1ef123eb6fc6f6e",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_8_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_09.csv": {
+      "bytes": 5147,
+      "rows": 29,
+      "sha256": "ca3c6387a5e13dbbb71fc44bb511ca385c8338e42c30024fb6c0b4f425a1268e",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_9_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_10.csv": {
+      "bytes": 5151,
+      "rows": 29,
+      "sha256": "2e4744117936df49255593c774dec46bd6036d58e7ed0821cd603e6c745ded07",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_10_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_11.csv": {
+      "bytes": 5157,
+      "rows": 29,
+      "sha256": "a033f7841cc705f49a3c9a14343985b9d8b9edf0f5e79df4905a3753da0f3b75",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_11_1.html"
+    },
+    "data/bronze/mops_raw/mops_2023_12.csv": {
+      "bytes": 5123,
+      "rows": 29,
+      "sha256": "7d2776343965e2a7628b556dc32886c95fd1483aa6188cb798ad21b4247db8b2",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_112_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_112_12_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_01.csv": {
+      "bytes": 5498,
+      "rows": 29,
+      "sha256": "c95eb6e6ab48ad523de491ff888e2cd3143dd36fabed1620a3ad7949183fc4f3",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_1_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_02.csv": {
+      "bytes": 5263,
+      "rows": 29,
+      "sha256": "4ea5f39b5c41e099f5c830f98da04712de44346021ed3005a4948786fd22b80b",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_2_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_03.csv": {
+      "bytes": 5379,
+      "rows": 29,
+      "sha256": "24408a303820e40ae00edb4783490dd9a13485c558b03f9a51f14c7cb1fee839",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_3_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_04.csv": {
+      "bytes": 5323,
+      "rows": 29,
+      "sha256": "4e2cb0304f3a4cdfdf15a5ac1c4bf4976925ab4ef27c83227cf1c82e0748f977",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_4_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_05.csv": {
+      "bytes": 5363,
+      "rows": 29,
+      "sha256": "dd6b04c57aa70bf13207aa151749cfb8b36abc187a92cd1ca4e7f6465714439c",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_5_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_06.csv": {
+      "bytes": 5426,
+      "rows": 29,
+      "sha256": "7b556ec7a97b03842442023c1a9eb347e9655204c1540bba5f90b31deb75f974",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_6_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_07.csv": {
+      "bytes": 5309,
+      "rows": 29,
+      "sha256": "aeb1f4b4043af5b1ea25b75cb24634b9e2fcc9bfa1b32d161e8bf5b1638a07bb",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_7_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_08.csv": {
+      "bytes": 5305,
+      "rows": 29,
+      "sha256": "05a7ba3af9625e3cb6a11baa7da6f502f9e92bcddc320a73cf6af4fe14c5122a",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_8_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_09.csv": {
+      "bytes": 5336,
+      "rows": 29,
+      "sha256": "2c95412d2d99a8e9040fa2f61adeb31d1779b7305cc1f74968aa6548a7b55f47",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_9_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_10.csv": {
+      "bytes": 5384,
+      "rows": 29,
+      "sha256": "6d041aac42cd2ebaf08d5a22eada460d172c2b24e9832a0e56d5baed0addfbea",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_10_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_11.csv": {
+      "bytes": 5327,
+      "rows": 29,
+      "sha256": "84b16e4ccf41e09ebfbcd483bce643ec6f54abc574f6c2b5acac5d53f73821d9",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_11_1.html"
+    },
+    "data/bronze/mops_raw/mops_2024_12.csv": {
+      "bytes": 5544,
+      "rows": 29,
+      "sha256": "ca291ba5ce4926b28b0e4d57b5169d47be78b435ce0ddcd6acaaa9a8b0eb10a0",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_113_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_113_12_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_01.csv": {
+      "bytes": 5131,
+      "rows": 29,
+      "sha256": "a665287389354d2fe64cc4dbf4b16d62628318141b90859891501a1929afe29e",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_1_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_02.csv": {
+      "bytes": 5593,
+      "rows": 29,
+      "sha256": "305fe0d67f87dfc5af4bf859278af8286c3a15eea5087e70decc3b7f174b112f",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_2_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_03.csv": {
+      "bytes": 5603,
+      "rows": 29,
+      "sha256": "52cda4ddd66e030b6b956e1d817c9e66523ed3f4e90a3194a95e19c1d765dda6",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_3_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_04.csv": {
+      "bytes": 5641,
+      "rows": 29,
+      "sha256": "80491f6610bc80208ed43fe51a118f5b3fe5cae4132bfb9cb954f4784a715f59",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_4_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_05.csv": {
+      "bytes": 5630,
+      "rows": 29,
+      "sha256": "4b31155c831afc739b83bc49018b219bfe5f3f22bdeecccbdc5d4499dd414126",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_5_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_06.csv": {
+      "bytes": 5440,
+      "rows": 29,
+      "sha256": "68b2127284c867a5b9eabde75a094c5669061655be0924dffd0df57d2bf43f49",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_6_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_07.csv": {
+      "bytes": 5483,
+      "rows": 29,
+      "sha256": "5efac49f950ce446b60a2a182ce8f6828cfee618be1b1574fde918c15be1f242",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_7_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_08.csv": {
+      "bytes": 5494,
+      "rows": 29,
+      "sha256": "6d4648767421db422606048d95eeb3376cf9538b63b7836bc87d4a481877d28e",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_8_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_09.csv": {
+      "bytes": 5771,
+      "rows": 29,
+      "sha256": "17cfccb613ebd94e005067f2f97f4ea5ac7a9b933cf86918b98c3638e6139cab",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_9_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_10.csv": {
+      "bytes": 5560,
+      "rows": 29,
+      "sha256": "9990a5823bdc7a8ca11c46364f0f1f3df77cec477d006a856afbcc568b3fb979",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_10_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_11.csv": {
+      "bytes": 5582,
+      "rows": 29,
+      "sha256": "ca6a5135a5eddbe0bc25bdcf5065727f0324314b0a132a1b2fac7b149c4805c2",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_11_1.html"
+    },
+    "data/bronze/mops_raw/mops_2025_12.csv": {
+      "bytes": 5687,
+      "rows": 29,
+      "sha256": "83a47f7ced9247cf27d62517f157431a68bad75c3eb073701d6ea75d16e8647d",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_114_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_12_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_12_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_01.csv": {
+      "bytes": 5467,
+      "rows": 29,
+      "sha256": "fbe5c1193df4b26fd960cff424f4883f3263d2ddb9a0a6093b730f2ef588df65",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_1_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_1_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_02.csv": {
+      "bytes": 5697,
+      "rows": 29,
+      "sha256": "588602c4413889c0eb45e1d0217ef84d40cc67b78919c1793cfd0a109e720374",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_2_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_2_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_03.csv": {
+      "bytes": 5526,
+      "rows": 29,
+      "sha256": "a64e0c5ff063a5bc57144ec28a58842ef4f35016cc82f15d3005dee1baf69dde",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_3_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_3_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_04.csv": {
+      "bytes": 5769,
+      "rows": 29,
+      "sha256": "8089e707e5085fe212bba9e39a1b10c612c8dc3dc1846d2783f0b67ea6c35c78",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_4_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_4_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_05.csv": {
+      "bytes": 5735,
+      "rows": 29,
+      "sha256": "bcc775b30087d8aaac2d71207d466248697fc9110d365e0c15f71470c8a3ea2c",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_5_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_5_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_06.csv": {
+      "bytes": 6040,
+      "rows": 29,
+      "sha256": "259f245a755810fc4e02a01aeb7c7fc20384f0549f754d3c49b33064f5bd68b5",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_6_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_6_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_07.csv": {
+      "bytes": 5976,
+      "rows": 29,
+      "sha256": "c8b4b1b9304ef0e2ae7ddb3c20dcb33bd63856840a35a0e9d040a9c7b0c7a307",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_08.csv": {
+      "bytes": 6055,
+      "rows": 29,
+      "sha256": "23c9896a53a7d744a9df7cc70a70dea16b1cd1c798022f44167af51416635880",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_8_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_8_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_09.csv": {
+      "bytes": 6113,
+      "rows": 29,
+      "sha256": "7be97cc551b2340728c98d4c75c4700a00e5c69856b7244803053e856f8e5aca",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_9_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_9_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_10.csv": {
+      "bytes": 6089,
+      "rows": 29,
+      "sha256": "6de874235fb4096dc0569838396ded16ead63580b27a29e517654d820d881b73",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_10_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_10_1.html"
+    },
+    "data/bronze/mops_raw/mops_2026_11.csv": {
+      "bytes": 6244,
+      "rows": 29,
+      "sha256": "c6088760326b6015243a5ce92864f94330320f6a61007fac36628df4a695c042",
+      "source_url": "https://mopsov.twse.com.tw/nas/t21/otc/t21sc03_115_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_11_0.html;https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_11_1.html"
+    },
+    "data/bronze/sec_xbrl/AMD_facts.json": {
+      "bytes": 82388,
+      "rows": 313,
+      "sha256": "1e2760bd894db997fca8a15ba4d052a70283331fd4de8e54c82d544a0afc9848",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json"
+    },
+    "data/bronze/sec_xbrl/AMZN_facts.json": {
+      "bytes": 121358,
+      "rows": 459,
+      "sha256": "1e9f4e56fde3b4b8c3b6fb28fadb633e12166c6d0e37fc7abaffe78735e35d59",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json"
+    },
+    "data/bronze/sec_xbrl/GOOGL_facts.json": {
+      "bytes": 71457,
+      "rows": 269,
+      "sha256": "bd9614da213f5eea733672c496ddf70bf72ac223207bada201c262be5d168de2",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json"
+    },
+    "data/bronze/sec_xbrl/META_facts.json": {
+      "bytes": 82011,
+      "rows": 310,
+      "sha256": "f4178cf9418fb1e32232bb8e6e7329116e591fb53a3f1ca2edbeb87893eb393c",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json"
+    },
+    "data/bronze/sec_xbrl/MSFT_facts.json": {
+      "bytes": 99186,
+      "rows": 375,
+      "sha256": "cda0942df08804fd327ed579b824e83555189db0da103e8e3ad1265780153237",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
+    },
+    "data/bronze/sec_xbrl/MU_facts.json": {
+      "bytes": 77966,
+      "rows": 295,
+      "sha256": "e5981dfc2f054817ea8967aa07ecc743ac0ffea5d7746aa74239271c51204e29",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json"
+    },
+    "data/bronze/sec_xbrl/NVDA_facts.json": {
+      "bytes": 60391,
+      "rows": 228,
+      "sha256": "332240a2180998939685b55db5454f0df278f187fbea277972c296dd109c6f52",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json"
+    },
+    "data/bronze/twse_openapi/twse_openapi_2026-11.json": {
+      "bytes": 15652,
+      "rows": 22,
+      "sha256": "0aae2a34ec2e953e57dc00f99f41892a5dcee3f95950d93b2d5a6624af0c2691",
+      "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+    }
+  },
+  "schema_version": "2.0"
+}
