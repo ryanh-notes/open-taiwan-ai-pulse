@@ -1,6 +1,13 @@
 # Open Taiwan AI Supply-Chain Pulse (2018–2026)
 
-> **Taiwan Statutory Monthly Revenue Companion to [`open-memory-panel`](https://github.com/ryanh-notes/open-memory-panel) (`v2.0.0`, audited through `2026-11`)** — An automated, zero-API-key, bitemporal empirical data pipeline tracking **29 pure-play Taiwan AI hardware leaders** across **5 physical stack layers** (`3,099` statutory monthly rows + `107` IFRS 10 de-consolidated rows), USD-normalized via official BIS exchange rates and benchmarked against **7 U.S. SEC EDGAR XBRL** filers and Naive Random Walk nulls.
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-Interactive_EN%2F%E4%B8%AD%E6%96%87-1d4ed8?style=flat-square)](https://ryanh-notes.github.io/open-taiwan-ai-pulse/)
+[![Dataset](https://img.shields.io/badge/Audited_Data-v2.0.0_%C2%B7_3%2C206_Rows-0f766e?style=flat-square)](https://ryanh-notes.github.io/open-taiwan-ai-pulse/taiwan_monthly_panel.csv)
+[![License](https://img.shields.io/badge/License-MIT_%2B_CC_BY_4.0-475569?style=flat-square)](./LICENSE)
+[![Follow on X](https://img.shields.io/badge/X-Follow_%40ryanh__notes-111827?style=flat-square&logo=x&logoColor=white)](https://x.com/ryanh_notes)
+
+> **Taiwan Statutory Monthly Revenue Companion in the Open AI Economy Data Series (`v2.0.0`, audited through `2026-11`)** — An automated, zero-API-key, bitemporal empirical data pipeline tracking **29 pure-play Taiwan AI hardware leaders** across **5 physical stack layers** (`3,099` statutory monthly rows + `107` IFRS 10 de-consolidated rows), USD-normalized via official BIS exchange rates and benchmarked against **7 U.S. SEC EDGAR XBRL** filers and Naive Random Walk nulls.
+
+[![Open Taiwan AI Supply-Chain Pulse Preview](./site/og_preview.png)](https://ryanh-notes.github.io/open-taiwan-ai-pulse/)
 
 - **Live Interactive Dashboard (EN / 中文):** https://ryanh-notes.github.io/open-taiwan-ai-pulse/
 - **4-Page Research Note (EN PDF):** https://ryanh-notes.github.io/open-taiwan-ai-pulse/Taiwan_AI_Supply_Chain_Pulse_EN.pdf
@@ -8,8 +15,16 @@
 - **Audited Taiwan Monthly CSV (`3,206` rows incl. IFRS dedup):** https://ryanh-notes.github.io/open-taiwan-ai-pulse/taiwan_monthly_panel.csv
 - **Audited U.S. SEC XBRL Quarterly CSV (`245` quarters):** https://ryanh-notes.github.io/open-taiwan-ai-pulse/us_sec_quarterly_panel.csv
 - **Frictionless Schema Contract:** [`datapackage.json`](./datapackage.json)
-- **Series Companion (Price Side):** [Open Memory Price Panel (1957–2026)](https://ryanh-notes.github.io/open-memory-panel/)
-- **Follow Updates on X:** [@ryanh_notes](https://x.com/ryanh_notes)
+- **Monthly Audited Updates on X:** [@ryanh_notes](https://x.com/ryanh_notes)
+
+### Open AI Economy Data Series (4 Open, Audited Dashboards)
+
+| Pillar | Live Dashboard | GitHub Repo | Core Scope |
+| :--- | :--- | :--- | :--- |
+| **1/4 Price Side** | [Memory Price Panel ↗](https://ryanh-notes.github.io/open-memory-panel/) | [`open-memory-panel`](https://github.com/ryanh-notes/open-memory-panel) | 70-yr DRAM/NAND/HBM prices (`714` rows) & AI accelerator BoM |
+| **2/4 Hardware Revenue (This Repo)** | [Taiwan AI Supply-Chain Pulse ↗](https://ryanh-notes.github.io/open-taiwan-ai-pulse/) | [`open-taiwan-ai-pulse`](https://github.com/ryanh-notes/open-taiwan-ai-pulse) | 29 Taiwan AI leaders (`3,206` monthly rows, IFRS dedup, PIT vs. RW) |
+| **3/4 Physical Power & Grid** | [US AI Power & Grid Wall ↗](https://ryanh-notes.github.io/open-ai-power-grid-panel/) | [`open-ai-power-grid-panel`](https://github.com/ryanh-notes/open-ai-power-grid-panel) | DOE/EIA state load DiD (`10,251` rows), `288.5 GW` queue & 22 SEC filers |
+| **4/4 Capital Cycle & ROI** | [AI CapEx, Leases & ROI Wall ↗](https://ryanh-notes.github.io/open-ai-capex-roi-panel/) | [`open-ai-capex-roi-panel`](https://github.com/ryanh-notes/open-ai-capex-roi-panel) | 6 Compute Buyers (`-$22.2B` All-In FCF) vs. 7 Suppliers (`+$269.9B` FCF) |
 
 ---
 

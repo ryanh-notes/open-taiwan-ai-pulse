@@ -99,9 +99,10 @@
   <div class="series-bar">
     <span id="seriesText"></span>
     <span>
-      <a href="https://ryanh-notes.github.io/open-memory-panel/" target="_blank" rel="noopener" id="companionLink">Open Memory Price Panel (Price Side) ↗</a>
-      &nbsp;·&nbsp;
-      <a href="https://x.com/ryanh_notes" target="_blank" rel="noopener">@ryanh_notes</a>
+      <a href="https://ryanh-notes.github.io/open-memory-panel/" target="_blank" rel="noopener" id="companionLink">Memory Price ↗</a> ·
+      <a href="https://ryanh-notes.github.io/open-ai-power-grid-panel/" target="_blank" rel="noopener">US Power &amp; Grid ↗</a> ·
+      <a href="https://ryanh-notes.github.io/open-ai-capex-roi-panel/" target="_blank" rel="noopener">CapEx &amp; ROI ↗</a>
+      <a href="https://x.com/ryanh_notes" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#111827;color:#ffffff;font-weight:600;text-decoration:none;">Follow @ryanh_notes on X ↗</a>
     </span>
   </div>
 
@@ -230,7 +231,9 @@
     <span id="footLeft"></span>
     <span>
       <a href="https://github.com/ryanh-notes/open-taiwan-ai-pulse" target="_blank" rel="noopener">GitHub Repo</a> ·
-      <a href="https://ryanh-notes.github.io/open-memory-panel/" target="_blank" rel="noopener">Open Memory Price Panel</a> ·
+      <a href="https://ryanh-notes.github.io/open-memory-panel/" target="_blank" rel="noopener">Memory Price</a> ·
+      <a href="https://ryanh-notes.github.io/open-ai-power-grid-panel/" target="_blank" rel="noopener">US Power &amp; Grid</a> ·
+      <a href="https://ryanh-notes.github.io/open-ai-capex-roi-panel/" target="_blank" rel="noopener">CapEx &amp; ROI</a> ·
       <a href="https://x.com/ryanh_notes" target="_blank" rel="noopener">@ryanh_notes</a>
     </span>
   </footer>
@@ -251,8 +254,8 @@ const fmtPp = v => (v === null || v === undefined || v === "") ? "—" : `${Numb
 const I18N = {
   en: {
     toggle: "中文",
-    series: "Open AI Economy Data Series · Taiwan Statutory Monthly Revenue Companion (Ex-Korea HBM / Ex-Japan SPE)",
-    companion: "Open Memory Price Panel (Price Side) ↗",
+    series: "Open AI Economy Data Series · 2/4 Taiwan Statutory Monthly Revenue Pulse",
+    companion: "Memory Price ↗",
     verified: "IFRS Dedup · Bitemporal PIT · RW Benchmarked",
     title: "Open Taiwan AI Supply-Chain Pulse",
     sub: () => `Automated, zero-API-key bitemporal panel tracking 29 pure-play Taiwan AI hardware leaders across 5 physical stack layers (${D.meta.ym_min}–${D.meta.latest_ym}, BIS USD-normalized), with IFRS 10 de-consolidation, sequential MoM vs. 5Y seasonal norms, and U.S. SEC EDGAR XBRL Random Walk benchmarks. Discretionary monitor—not a survivorship-free quant universe.`,
@@ -274,8 +277,8 @@ const I18N = {
   },
   zh: {
     toggle: "English",
-    series: "开源 AI 经济数据系列 · 台湾法定月营收姊妹篇（明确不含韩国 HBM 与日本设备）",
-    companion: "开源存储价格面板（价格侧）↗",
+    series: "开源 AI 经济数据系列 · 2/4 台湾法定月营收脉冲",
+    companion: "存储价格 ↗",
     verified: "IFRS 去重 · 双时态 PIT · 随机游走基准",
     title: "台湾 AI 硬件供应链月度脉冲面板",
     sub: () => `全自动、零 API Key 的双时态实证数据链路：按 5 大物理栈追踪 29 家台湾纯 AI 硬件龙头月营收（${D.meta.ym_min} 至 ${D.meta.latest_ym}，经 BIS 汇率还原为美元），内置纬创/纬颖 IFRS 10 去重、月环比季节性偏离及美股 SEC XBRL 随机游走基准检验。定位为主观基本面监控面板，非无幸存者偏差量化回测全集。`,
