@@ -213,3 +213,25 @@ def test_compiled_v2_integrity_ifrs_dedup_and_contract() -> None:
     for r in nc_rows:
         assert r["tw_published_at"] < r["us_filed_at"], f"PIT violation in {r}"
         assert int(r["lead_days"]) > 0
+
+
+def test_pages_lakehouse_artifacts() -> None:
+    import importlib.util
+
+    site_data = ROOT / "site" / "data"
+    assert (site_data / "datapackage.json").exists()
+    assert (site_data / "metrics_verified.json").exists()
+    dp_pages = json.loads((site_data / "datapackage.json").read_text(encoding="utf-8"))
+    pq_names = {r["path"] for r in dp_pages["resources"] if r.get("format") == "parquet"}
+    assert pq_names == {
+        "taiwan_monthly_panel.parquet",
+        "us_sec_quarterly_panel.parquet",
+        "layer_indices.parquet",
+    }
+    if importlib.util.find_spec("pyarrow") is not None:
+        import pyarrow.parquet as pq  # type: ignore
+
+        for name in pq_names:
+            p = site_data / name
+            assert p.exists() and p.stat().st_size > 0
+            assert pq.read_table(p).num_rows > 0

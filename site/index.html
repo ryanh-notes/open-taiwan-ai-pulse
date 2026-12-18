@@ -227,6 +227,28 @@
     <div class="audit-grid" id="auditGrid"></div>
   </section>
 
+  <section class="card" style="margin-top:22px;">
+    <div class="card-head">
+      <div>
+        <h2 id="duckTitle"></h2>
+        <p class="card-desc" id="duckDesc"></p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="./data/taiwan_monthly_panel.parquet" download>TW Parquet</a>
+        <a class="btn" href="./data/layer_indices.parquet" download>Layer Parquet</a>
+        <a class="btn" href="./data/us_sec_quarterly_panel.parquet" download>SEC Parquet</a>
+        <a class="btn" href="./data/datapackage.json" target="_blank" rel="noopener">datapackage.json</a>
+        <a class="btn" href="./data/metrics_verified.json" target="_blank" rel="noopener">metrics_verified.json</a>
+        <button class="btn" id="btnCopyDuck" onclick="copyDuckSnippet()">Copy SQL</button>
+      </div>
+    </div>
+    <pre id="duckSnippet" style="margin:0;padding:12px 14px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:12px;overflow-x:auto;color:var(--ink);">-- DuckDB CLI / Wasm (zero clone)
+SELECT fiscal_ym, ticker, layer, rev_usd_m, usd_yoy_pct, usd_mom_pct FROM read_parquet('https://ryanh-notes.github.io/open-taiwan-ai-pulse/data/taiwan_monthly_panel.parquet') ORDER BY fiscal_ym DESC, rev_usd_m DESC LIMIT 10;
+
+# Python (pip install duckdb)
+import duckdb; duckdb.sql("SELECT * FROM read_parquet('https://ryanh-notes.github.io/open-taiwan-ai-pulse/data/layer_indices.parquet') ORDER BY fiscal_ym DESC LIMIT 10").show()</pre>
+  </section>
+
   <footer>
     <span id="footLeft"></span>
     <span>
@@ -271,6 +293,8 @@ const I18N = {
     tblDesc: "All 29 pure-play Taiwan suppliers sorted by USD YoY, showing sequential USD MoM and trailing 5-year seasonal surprise.",
     auditTitle: "Hardened Audit Trail, Scope Limits & Methodological Safeguards",
     auditDesc: "Every build verifies primary keys, IFRS 10 Wistron/Wiwynn de-consolidation, Taiwan holiday deadlines, SEC restatement isolation, and deterministic zero-diff hashing.",
+    duckTitle: "Query via DuckDB / Parquet (Zero-Clone HTTP)",
+    duckDesc: "Query typed Parquet tables directly from GitHub Pages via HTTP range requests, or inspect the Frictionless Data Package schema.",
     foot: "Curated by Ryan H. (@ryanh_notes) · MIT (code) + CC BY 4.0 (curated data) · TWSE/MOPS, BIS WS_XRU (BIS does not endorse this work), SEC EDGAR · Not investment advice.",
     allLayers: "All 5 Layers (29 Tickers)",
     memOpt: "★ Sequential Memory Split: Ex-HBM DRAM Fabs vs. NAND Ctrl/Module",
@@ -294,6 +318,8 @@ const I18N = {
     tblDesc: "按美元同比排序，同屏展示美元月环比 MoM 及相对近 5 年同月季节性中位数的超预期幅度。",
     auditTitle: "加固版审计日志、口径边界与防错护栏",
     auditDesc: "每次构建强制核验主键、纬创/纬颖 IFRS 去重、台湾法定节假日日历、SEC 重述隔离与确定性哈希幂等。",
+    duckTitle: "通过 DuckDB / Parquet 免克隆远程查询",
+    duckDesc: "直接通过 HTTP Range Request 在 DuckDB 或 Python 中查询托管于 GitHub Pages 的 Parquet 面板，或获取 Frictionless 数据契约。",
     foot: "由 Ryan H. (@ryanh_notes) 维护 · MIT（代码）+ CC BY 4.0（数据集）· 数据源自 TWSE/MOPS、BIS WS_XRU（BIS 不背书）、SEC EDGAR · 不构成投资建议。",
     allLayers: "全部 5 层（29 支标的）",
     memOpt: "★ 存储环比分化：非 HBM DRAM 厂 vs 闪存主控/模组",
@@ -633,6 +659,8 @@ function renderAll() {
   document.getElementById("tblDesc").textContent = t.tblDesc;
   document.getElementById("auditTitle").textContent = t.auditTitle;
   document.getElementById("auditDesc").textContent = t.auditDesc;
+  document.getElementById("duckTitle").textContent = t.duckTitle;
+  document.getElementById("duckDesc").textContent = t.duckDesc;
   document.getElementById("footLeft").textContent = t.foot;
 
   populatePickers();
@@ -674,6 +702,15 @@ document.querySelectorAll("#c4Mode button").forEach(btn => {
 document.getElementById("layerFilter").addEventListener("change", renderScorecard);
 
 renderAll();
+
+function copyDuckSnippet() {
+  const txt = document.getElementById("duckSnippet").textContent;
+  navigator.clipboard?.writeText(txt).then(() => {
+    const btn = document.getElementById("btnCopyDuck");
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = "Copy SQL"; }, 1400);
+  });
+}
 </script>
 </body>
 </html>

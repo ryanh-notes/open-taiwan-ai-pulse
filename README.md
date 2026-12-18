@@ -53,6 +53,26 @@
 
 ---
 
+## Zero-Clone Query via DuckDB / Parquet
+
+All Silver/Gold Parquet tables and Frictionless metadata (`datapackage.json`) are published statically on GitHub Pages so DuckDB can query them over HTTP range requests without cloning:
+
+```sql
+SELECT fiscal_ym, ticker, layer, rev_usd_m, usd_yoy_pct, usd_mom_pct
+FROM read_parquet('https://ryanh-notes.github.io/open-taiwan-ai-pulse/data/taiwan_monthly_panel.parquet')
+ORDER BY fiscal_ym DESC, rev_usd_m DESC
+LIMIT 10;
+```
+
+Or in Python (`pip install duckdb`):
+
+```python
+import duckdb
+df = duckdb.sql("SELECT * FROM read_parquet('https://ryanh-notes.github.io/open-taiwan-ai-pulse/data/layer_indices.parquet') ORDER BY fiscal_ym DESC").df()
+```
+
+---
+
 ## Reproducible Medallion Pipeline & Zero-Diff CI/CD
 
 Core ETL (`scripts/fetch_*.py`) and audit/compile (`scripts/audit_and_build.py`) require **Python 3 standard library only (zero external dependencies, zero API keys)**.

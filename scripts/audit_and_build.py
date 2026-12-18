@@ -56,6 +56,7 @@ MANIFEST_PATH = BRONZE_DIR / "manifest.json"
 SILVER_DIR = ROOT / "data" / "silver"
 GOLD_DIR = ROOT / "data" / "gold"
 SITE_DIR = ROOT / "site"
+SITE_DATA_DIR = SITE_DIR / "data"
 REPORTS_DIR = ROOT / "reports"
 AUDIT_MD = ROOT / "AUDIT_REPORT.md"
 DATAPACKAGE_JSON = ROOT / "datapackage.json"
@@ -1674,29 +1675,112 @@ def write_text_if_changed(path: Path, text: str) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+PARQUET_TARGETS = [
+    SILVER_DIR / "taiwan_monthly_panel.csv",
+    SILVER_DIR / "us_sec_quarterly_panel.csv",
+    GOLD_DIR / "layer_indices.csv",
+]
+
+
 def maybe_export_parquet() -> list[str]:
-    """Export typed Parquet copies if pyarrow is installed; gracefully skip in stdlib-only mode."""
+    """Export typed Parquet copies to data/ and site/data/ if pyarrow is installed."""
+    canonical = [p.with_suffix(".parquet").relative_to(ROOT).as_posix() for p in PARQUET_TARGETS]
     try:
         import pyarrow.csv as pacsv  # type: ignore
         import pyarrow.parquet as pq  # type: ignore
     except Exception:
-        return []
-    exported: list[str] = []
-    for csv_path in [
-        SILVER_DIR / "taiwan_monthly_panel.csv",
-        SILVER_DIR / "us_sec_quarterly_panel.csv",
-        GOLD_DIR / "layer_indices.csv",
-    ]:
+        return canonical
+    SITE_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    for csv_path in PARQUET_TARGETS:
         tbl = pacsv.read_csv(csv_path)
         pq_path = csv_path.with_suffix(".parquet")
         pq.write_table(tbl, pq_path, compression="snappy")
-        exported.append(pq_path.relative_to(ROOT).as_posix())
-    return exported
+        pq.write_table(tbl, SITE_DATA_DIR / pq_path.name, compression="snappy")
+    return canonical
 
 
-def build_datapackage(universe: dict[str, Any], hashes: dict[str, str]) -> dict[str, Any]:
+def build_datapackage(
+    universe: dict[str, Any],
+    hashes: dict[str, str],
+    pages_mode: bool = False,
+    fingerprint: str = "",
+) -> dict[str, Any]:
     """Emit Frictionless Data Package schema contract (`datapackage.json`)."""
-    return {
+    def _res_path(rel_path: str, site_name: str | None = None) -> str:
+        if not pages_mode:
+            return rel_path
+        return site_name if site_name is not None else Path(rel_path).name
+
+    resources: list[dict[str, Any]] = [
+        {
+            "name": "taiwan_monthly_panel",
+            "path": _res_path("data/silver/taiwan_monthly_panel.csv", "../taiwan_monthly_panel.csv"),
+            "format": "csv",
+            "mediatype": "text/csv",
+            "hash": f"sha256:{hashes['data/silver/taiwan_monthly_panel.csv']}",
+            "schema": {
+                "primaryKey": ["fiscal_ym", "ticker"],
+                "fields": [{"name": c, "type": "string" if c in ("fiscal_ym","ticker","market","issuer_type","name_en","name_zh","layer","subsector","consolidation_role","published_at","pit_source","notes_zh") else ("boolean" if c in ("is_post_ipo","revision_flag") else "number")} for c in TW_SILVER_COLS],
+            },
+        },
+        {
+            "name": "us_sec_quarterly_panel",
+            "path": _res_path("data/silver/us_sec_quarterly_panel.csv", "../us_sec_quarterly_panel.csv"),
+            "format": "csv",
+            "mediatype": "text/csv",
+            "hash": f"sha256:{hashes['data/silver/us_sec_quarterly_panel.csv']}",
+            "schema": {
+                "primaryKey": ["calendar_qtr", "ticker"],
+                "fields": [{"name": c, "type": "string" if c in ("calendar_qtr","ticker","role","name_en","period_start","period_end","rev_filed_at","capex_filed_at","rev_tag","rev_method","capex_tag","capex_method") else ("boolean" if c == "is_14w_quarter" else "number")} for c in US_SILVER_COLS],
+            },
+        },
+        {
+            "name": "layer_indices",
+            "path": _res_path("data/gold/layer_indices.csv"),
+            "format": "csv",
+            "mediatype": "text/csv",
+            "hash": f"sha256:{hashes['data/gold/layer_indices.csv']}",
+            "schema": {"primaryKey": ["fiscal_ym", "group_id"]},
+        },
+        {
+            "name": "nowcast_pit_backtest",
+            "path": _res_path("data/gold/nowcast_pit_backtest.csv"),
+            "format": "csv",
+            "mediatype": "text/csv",
+            "hash": f"sha256:{hashes['data/gold/nowcast_pit_backtest.csv']}",
+            "schema": {"primaryKey": ["target", "calendar_qtr"]},
+        },
+    ]
+    if pages_mode:
+        resources.extend(
+            [
+                {
+                    "name": "taiwan_monthly_panel_parquet",
+                    "path": "taiwan_monthly_panel.parquet",
+                    "format": "parquet",
+                    "mediatype": "application/vnd.apache.parquet",
+                },
+                {
+                    "name": "us_sec_quarterly_panel_parquet",
+                    "path": "us_sec_quarterly_panel.parquet",
+                    "format": "parquet",
+                    "mediatype": "application/vnd.apache.parquet",
+                },
+                {
+                    "name": "layer_indices_parquet",
+                    "path": "layer_indices.parquet",
+                    "format": "parquet",
+                    "mediatype": "application/vnd.apache.parquet",
+                },
+                {
+                    "name": "metrics_verified",
+                    "path": "metrics_verified.json",
+                    "format": "json",
+                    "mediatype": "application/json",
+                },
+            ]
+        )
+    pkg: dict[str, Any] = {
         "profile": "tabular-data-package",
         "name": universe["slug"],
         "title": universe["dataset_name"],
@@ -1708,47 +1792,11 @@ def build_datapackage(universe: dict[str, Any], hashes: dict[str, str]) -> dict[
                 "path": "https://creativecommons.org/licenses/by/4.0/",
             }
         ],
-        "resources": [
-            {
-                "name": "taiwan_monthly_panel",
-                "path": "data/silver/taiwan_monthly_panel.csv",
-                "format": "csv",
-                "mediatype": "text/csv",
-                "hash": f"sha256:{hashes['data/silver/taiwan_monthly_panel.csv']}",
-                "schema": {
-                    "primaryKey": ["fiscal_ym", "ticker"],
-                    "fields": [{"name": c, "type": "string" if c in ("fiscal_ym","ticker","market","issuer_type","name_en","name_zh","layer","subsector","consolidation_role","published_at","pit_source","notes_zh") else ("boolean" if c in ("is_post_ipo","revision_flag") else "number")} for c in TW_SILVER_COLS],
-                },
-            },
-            {
-                "name": "us_sec_quarterly_panel",
-                "path": "data/silver/us_sec_quarterly_panel.csv",
-                "format": "csv",
-                "mediatype": "text/csv",
-                "hash": f"sha256:{hashes['data/silver/us_sec_quarterly_panel.csv']}",
-                "schema": {
-                    "primaryKey": ["calendar_qtr", "ticker"],
-                    "fields": [{"name": c, "type": "string" if c in ("calendar_qtr","ticker","role","name_en","period_start","period_end","rev_filed_at","capex_filed_at","rev_tag","rev_method","capex_tag","capex_method") else ("boolean" if c == "is_14w_quarter" else "number")} for c in US_SILVER_COLS],
-                },
-            },
-            {
-                "name": "layer_indices",
-                "path": "data/gold/layer_indices.csv",
-                "format": "csv",
-                "mediatype": "text/csv",
-                "hash": f"sha256:{hashes['data/gold/layer_indices.csv']}",
-                "schema": {"primaryKey": ["fiscal_ym", "group_id"]},
-            },
-            {
-                "name": "nowcast_pit_backtest",
-                "path": "data/gold/nowcast_pit_backtest.csv",
-                "format": "csv",
-                "mediatype": "text/csv",
-                "hash": f"sha256:{hashes['data/gold/nowcast_pit_backtest.csv']}",
-                "schema": {"primaryKey": ["target", "calendar_qtr"]},
-            },
-        ],
+        "resources": resources,
     }
+    if fingerprint:
+        pkg["content_sha256"] = fingerprint
+    return pkg
 
 
 def build_verified_vars_typ(
@@ -2093,14 +2141,19 @@ def main() -> int:
         "parquet_exports": parquet_files,
     }
     GOLD_DIR.mkdir(parents=True, exist_ok=True)
-    write_text_if_changed(
-        GOLD_DIR / "metrics_verified.json",
-        json.dumps(metrics_payload, indent=2, ensure_ascii=False) + "\n",
-    )
+    SITE_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    metrics_json_text = json.dumps(metrics_payload, indent=2, ensure_ascii=False) + "\n"
+    write_text_if_changed(GOLD_DIR / "metrics_verified.json", metrics_json_text)
+    write_text_if_changed(SITE_DATA_DIR / "metrics_verified.json", metrics_json_text)
 
     # Frictionless datapackage.json + update Bronze/Silver/Gold manifest hashes
-    dp = build_datapackage(universe, hashes)
+    dp = build_datapackage(universe, hashes, pages_mode=False, fingerprint=fingerprint)
     write_text_if_changed(DATAPACKAGE_JSON, json.dumps(dp, indent=2, ensure_ascii=False) + "\n")
+    dp_pages = build_datapackage(universe, hashes, pages_mode=True, fingerprint=fingerprint)
+    write_text_if_changed(
+        SITE_DATA_DIR / "datapackage.json",
+        json.dumps(dp_pages, indent=2, ensure_ascii=False) + "\n",
+    )
 
     if MANIFEST_PATH.exists():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))

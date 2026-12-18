@@ -14,3 +14,4 @@ site/*.pdf
 site/og_preview.png
 data/silver/*.parquet
 data/gold/*.parquet
+site/data/*.parquet

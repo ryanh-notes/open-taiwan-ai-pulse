@@ -44,9 +44,9 @@ jobs:
       - name: Verify deterministic zero-diff idempotency & run pytest suite
         run: |
           pip install --quiet pytest==8.3.4
-          HASH1=$(sha256sum data/gold/metrics_verified.json AUDIT_REPORT.md datapackage.json site/data.js)
+          HASH1=$(sha256sum data/gold/metrics_verified.json AUDIT_REPORT.md datapackage.json site/data.js site/data/datapackage.json site/data/metrics_verified.json)
           python3 scripts/audit_and_build.py
-          HASH2=$(sha256sum data/gold/metrics_verified.json AUDIT_REPORT.md datapackage.json site/data.js)
+          HASH2=$(sha256sum data/gold/metrics_verified.json AUDIT_REPORT.md datapackage.json site/data.js site/data/datapackage.json site/data/metrics_verified.json)
           test "$HASH1" = "$HASH2"
           pytest -v tests/test_pipeline.py
 
@@ -55,9 +55,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ -n "$(git status --porcelain data/ config/ AUDIT_REPORT.md datapackage.json reports/verified_vars.typ site/data.js site/*.csv)" ]]; then
+          if [[ -n "$(git status --porcelain data/ config/ AUDIT_REPORT.md datapackage.json reports/verified_vars.typ site/data.js site/*.csv site/data/datapackage.json site/data/metrics_verified.json)" ]]; then
             LATEST_YM=$(python3 -c "import json; print(json.load(open('data/gold/metrics_verified.json'))['latest_ym'])")
-            git add data/ config/ AUDIT_REPORT.md datapackage.json reports/verified_vars.typ site/data.js site/taiwan_monthly_panel.csv site/us_sec_quarterly_panel.csv
+            git add data/ config/ AUDIT_REPORT.md datapackage.json reports/verified_vars.typ site/data.js site/taiwan_monthly_panel.csv site/us_sec_quarterly_panel.csv site/data/datapackage.json site/data/metrics_verified.json
             git commit -m "chore(data): automated pulse update through ${LATEST_YM} (v2.0 audit passed)"
             git push
           else
@@ -91,6 +91,9 @@ jobs:
       - name: Build typed Parquet exports & deterministic figures
         run: |
           python3 scripts/audit_and_build.py
+          test -f site/data/taiwan_monthly_panel.parquet
+          test -f site/data/us_sec_quarterly_panel.parquet
+          test -f site/data/layer_indices.parquet
           python3 scripts/generate_report_assets.py
 
       - name: Install CJK & serif fonts for Typst PDF compilation on Ubuntu

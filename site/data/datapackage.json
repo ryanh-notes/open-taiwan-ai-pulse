@@ -1,0 +1,344 @@
+{
+  "profile": "tabular-data-package",
+  "name": "open-taiwan-ai-pulse",
+  "title": "Open Taiwan AI Supply-Chain Pulse",
+  "version": "2.0.0",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International (Curated Datasets)",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "taiwan_monthly_panel",
+      "path": "../taiwan_monthly_panel.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "hash": "sha256:11e06541d43215af51572a15a549434555fb4f191f8fd497b7132a6609db5c37",
+      "schema": {
+        "primaryKey": [
+          "fiscal_ym",
+          "ticker"
+        ],
+        "fields": [
+          {
+            "name": "fiscal_ym",
+            "type": "string"
+          },
+          {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
+            "name": "market",
+            "type": "string"
+          },
+          {
+            "name": "issuer_type",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "name_zh",
+            "type": "string"
+          },
+          {
+            "name": "layer",
+            "type": "string"
+          },
+          {
+            "name": "subsector",
+            "type": "string"
+          },
+          {
+            "name": "consolidation_role",
+            "type": "string"
+          },
+          {
+            "name": "is_post_ipo",
+            "type": "boolean"
+          },
+          {
+            "name": "rev_twd_k",
+            "type": "number"
+          },
+          {
+            "name": "rev_prev_m_twd_k",
+            "type": "number"
+          },
+          {
+            "name": "rev_yoy_base_twd_k",
+            "type": "number"
+          },
+          {
+            "name": "reported_mom_pct",
+            "type": "number"
+          },
+          {
+            "name": "reported_yoy_pct",
+            "type": "number"
+          },
+          {
+            "name": "computed_yoy_pct",
+            "type": "number"
+          },
+          {
+            "name": "yoy_recon_diff_pp",
+            "type": "number"
+          },
+          {
+            "name": "ytd_twd_k",
+            "type": "number"
+          },
+          {
+            "name": "ytd_sum_diff_pct",
+            "type": "number"
+          },
+          {
+            "name": "fx_twd_per_usd",
+            "type": "number"
+          },
+          {
+            "name": "rev_usd_m",
+            "type": "number"
+          },
+          {
+            "name": "usd_mom_pct",
+            "type": "number"
+          },
+          {
+            "name": "usd_mom_vs_5y_seasonal_pp",
+            "type": "number"
+          },
+          {
+            "name": "usd_3m_vs_prior3m_pct",
+            "type": "number"
+          },
+          {
+            "name": "usd_yoy_pct",
+            "type": "number"
+          },
+          {
+            "name": "fx_wedge_pp",
+            "type": "number"
+          },
+          {
+            "name": "published_at",
+            "type": "string"
+          },
+          {
+            "name": "pit_source",
+            "type": "string"
+          },
+          {
+            "name": "revision_flag",
+            "type": "boolean"
+          },
+          {
+            "name": "notes_zh",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "us_sec_quarterly_panel",
+      "path": "../us_sec_quarterly_panel.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "hash": "sha256:7a4e9354e0a0515c2e35383bf27725624b2c5e28e9ec6d6cc9a4e2216a6d149e",
+      "schema": {
+        "primaryKey": [
+          "calendar_qtr",
+          "ticker"
+        ],
+        "fields": [
+          {
+            "name": "calendar_qtr",
+            "type": "string"
+          },
+          {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "fiscal_year",
+            "type": "number"
+          },
+          {
+            "name": "period_start",
+            "type": "string"
+          },
+          {
+            "name": "period_end",
+            "type": "string"
+          },
+          {
+            "name": "period_days",
+            "type": "number"
+          },
+          {
+            "name": "is_14w_quarter",
+            "type": "boolean"
+          },
+          {
+            "name": "rev_filed_at",
+            "type": "string"
+          },
+          {
+            "name": "capex_filed_at",
+            "type": "string"
+          },
+          {
+            "name": "rev_usd_m",
+            "type": "number"
+          },
+          {
+            "name": "rev_usd_m_91d",
+            "type": "number"
+          },
+          {
+            "name": "rev_yoy_pct",
+            "type": "number"
+          },
+          {
+            "name": "rev_yoy_91d_pct",
+            "type": "number"
+          },
+          {
+            "name": "pit_rev_usd_m",
+            "type": "number"
+          },
+          {
+            "name": "pit_rev_yoy_91d_pct",
+            "type": "number"
+          },
+          {
+            "name": "cash_capex_usd_m",
+            "type": "number"
+          },
+          {
+            "name": "capex_yoy_pct",
+            "type": "number"
+          },
+          {
+            "name": "pit_cash_capex_usd_m",
+            "type": "number"
+          },
+          {
+            "name": "pit_capex_yoy_pct",
+            "type": "number"
+          },
+          {
+            "name": "finance_lease_rou_usd_m",
+            "type": "number"
+          },
+          {
+            "name": "unpaid_capex_usd_m",
+            "type": "number"
+          },
+          {
+            "name": "total_capex_incl_leases_usd_m",
+            "type": "number"
+          },
+          {
+            "name": "rev_tag",
+            "type": "string"
+          },
+          {
+            "name": "rev_method",
+            "type": "string"
+          },
+          {
+            "name": "capex_tag",
+            "type": "string"
+          },
+          {
+            "name": "capex_method",
+            "type": "string"
+          },
+          {
+            "name": "rev_restatement_m",
+            "type": "number"
+          },
+          {
+            "name": "capex_restatement_m",
+            "type": "number"
+          },
+          {
+            "name": "fy_rev_recon_err_pct",
+            "type": "number"
+          },
+          {
+            "name": "fy_capex_recon_err_pct",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "layer_indices",
+      "path": "layer_indices.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "hash": "sha256:2ea2d8bae15105f5d15a25c5831052a080ca81c245dedce7446b8caf8c2f0f94",
+      "schema": {
+        "primaryKey": [
+          "fiscal_ym",
+          "group_id"
+        ]
+      }
+    },
+    {
+      "name": "nowcast_pit_backtest",
+      "path": "nowcast_pit_backtest.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "hash": "sha256:bbf35661d3143abe95226d613883313165fc8f5e54971d23d0a85a31420167ed",
+      "schema": {
+        "primaryKey": [
+          "target",
+          "calendar_qtr"
+        ]
+      }
+    },
+    {
+      "name": "taiwan_monthly_panel_parquet",
+      "path": "taiwan_monthly_panel.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "us_sec_quarterly_panel_parquet",
+      "path": "us_sec_quarterly_panel.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "layer_indices_parquet",
+      "path": "layer_indices.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet"
+    },
+    {
+      "name": "metrics_verified",
+      "path": "metrics_verified.json",
+      "format": "json",
+      "mediatype": "application/json"
+    }
+  ],
+  "content_sha256": "c9b5e29149d3b7b753832036ab7a59c28726149e939e5775aca823ad590118f2"
+}
