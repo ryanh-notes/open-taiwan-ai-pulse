@@ -267,7 +267,11 @@ def plot_fig3_sec_capex_and_stationary_pit(metrics: dict[str, Any], footer: str)
     ax2.plot(xq, pred, color=C_CRIMSON, linewidth=1.9, linestyle="--", marker="s", markersize=3.6, label="PIT TW Memory ΔYoY Forecast")
 
     q_labels = [r["calendar_qtr"] for r in oos]
-    if live.get("mu_accel_delta_pred_pp") is not None:
+    if (
+        live.get("mu_accel_delta_pred_pp") is not None
+        and live.get("mu_status") != "realized_oos_graded"
+        and live.get("mu_target_cq") not in q_labels
+    ):
         lx = len(oos)
         ly = live["mu_accel_delta_pred_pp"]
         ax2.scatter([lx], [ly], color=C_GREEN, s=55, marker="D", zorder=6, label=f"Live {live['mu_target_cq']} ({ly:+.1f} pp)")

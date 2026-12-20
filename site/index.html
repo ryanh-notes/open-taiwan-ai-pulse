@@ -486,9 +486,10 @@ function renderChart3() {
   const live = D.live_nowcast;
   if (c3View === "mu_accel") {
     const nc = D.nowcasts.mu_rev_accel;
-    const labels = nc.oos_rows.map(r => r.calendar_qtr).concat([`${live.mu_target_cq}*`]);
-    const act = nc.oos_rows.map(r => r.actual_y).concat([null]);
-    const pred = nc.oos_rows.map(r => r.pred_y).concat([live.mu_accel_delta_pred_pp]);
+    const hasUnfiledLive = live.mu_status !== "realized_oos_graded" && !nc.oos_rows.some(r => r.calendar_qtr === live.mu_target_cq);
+    const labels = hasUnfiledLive ? nc.oos_rows.map(r => r.calendar_qtr).concat([`${live.mu_target_cq}*`]) : nc.oos_rows.map(r => r.calendar_qtr);
+    const act = hasUnfiledLive ? nc.oos_rows.map(r => r.actual_y).concat([null]) : nc.oos_rows.map(r => r.actual_y);
+    const pred = hasUnfiledLive ? nc.oos_rows.map(r => r.pred_y).concat([live.mu_accel_delta_pred_pp]) : nc.oos_rows.map(r => r.pred_y);
     const rw = labels.map(() => 0);
     charts.c3 = new Chart(document.getElementById("chartSec"), {
       type: "line",
@@ -502,9 +503,15 @@ function renderChart3() {
       },
       options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { y: { ticks: { callback: v => `${v} pp` } } } }
     });
+    const muTailZh = hasUnfiledLive
+      ? `动态窗口 ${live.mu_months_window.join("+")} 隐含本季减速 ${fmtPp(live.mu_accel_delta_pred_pp)}。`
+      : `最新 ${live.mu_target_cq} 已披露（${live.mu_filed_at}）：财报前 PIT 预测 ${fmtPp(live.mu_accel_delta_pred_pp)}（隐含 ${fmtPct(live.mu_accel_implied_yoy_pct)}）vs 实际 ${fmtPct(live.mu_realized_yoy_pct)}。`;
+    const muTailEn = hasUnfiledLive
+      ? `Dynamic window ${live.mu_months_window.join("+")} implies ${fmtPp(live.mu_accel_delta_pred_pp)}.`
+      : `Latest ${live.mu_target_cq} filed (${live.mu_filed_at}): pre-filing PIT ${fmtPp(live.mu_accel_delta_pred_pp)} (implied ${fmtPct(live.mu_accel_implied_yoy_pct)}) vs. actual ${fmtPct(live.mu_realized_yoy_pct)}.`;
     document.getElementById("c3Callout").textContent = lang === "zh"
-      ? `双时态平稳拐点检验 (${nc.n_oos} 季)：R² vs RW = ${nc.r2_vs_rw >= 0 ? "+" : ""}${nc.r2_vs_rw.toFixed(3)}，MAE ${nc.oos_mae_pp} vs RW ${nc.rw_mae_pp} pp（DM t=${nc.dm_t_stat}）。动态窗口 ${live.mu_months_window.join("+")} 隐含本季减速 ${fmtPp(live.mu_accel_delta_pred_pp)}。`
-      : `Bitemporal Stationary Inflection (${nc.n_oos} OOS qtrs): R² vs RW = ${nc.r2_vs_rw >= 0 ? "+" : ""}${nc.r2_vs_rw.toFixed(3)}, MAE ${nc.oos_mae_pp} vs RW ${nc.rw_mae_pp} pp (DM t=${nc.dm_t_stat}). Dynamic window ${live.mu_months_window.join("+")} implies ${fmtPp(live.mu_accel_delta_pred_pp)}.`;
+      ? `双时态平稳拐点检验 (${nc.n_oos} 季)：R² vs RW = ${nc.r2_vs_rw >= 0 ? "+" : ""}${nc.r2_vs_rw.toFixed(3)}，MAE ${nc.oos_mae_pp} vs RW ${nc.rw_mae_pp} pp（DM t=${nc.dm_t_stat}）。${muTailZh}`
+      : `Bitemporal Stationary Inflection (${nc.n_oos} OOS qtrs): R² vs RW = ${nc.r2_vs_rw >= 0 ? "+" : ""}${nc.r2_vs_rw.toFixed(3)}, MAE ${nc.oos_mae_pp} vs RW ${nc.rw_mae_pp} pp (DM t=${nc.dm_t_stat}). ${muTailEn}`;
   } else if (c3View === "big4_lvl") {
     const nc = D.nowcasts.big4_capex_levels;
     const labels = nc.oos_rows.map(r => r.calendar_qtr).concat([`${live.target_cq}*`]);

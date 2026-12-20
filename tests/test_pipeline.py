@@ -235,3 +235,89 @@ def test_pages_lakehouse_artifacts() -> None:
             p = site_data / name
             assert p.exists() and p.stat().st_size > 0
             assert pq.read_table(p).num_rows > 0
+
+
+def test_mu_live_nowcast_avoids_self_addition_after_filing() -> None:
+    """Guard against MU 10-Q filing mid-window causing self-addition or in-sample refit."""
+    mu_tw = {"usd_yoy_pct": 299.74}
+    mu_prev = {"usd_yoy_pct": 322.82}
+    obs_unfiled = [
+        {"calendar_qtr": "2026Q2", "y_val": 345.72, "us_filed_at": "2026-06-25"},
+        {"calendar_qtr": "2026Q3", "y_val": 345.03, "us_filed_at": "2026-10-09"},
+    ]
+    nc_unfiled = {"full_intercept": 0.0, "full_slope": 1.06, "beats_rw": True, "oos_rows": []}
+    res_live = ab.compute_mu_live_nowcast(
+        "2026Q4", ["2026-09", "2026-10", "2026-11"], mu_tw, mu_prev, obs_unfiled, nc_unfiled
+    )
+    assert res_live["mu_status"] == "live_unfiled_forecast"
+    assert res_live["mu_realized_yoy_pct"] is None
+    assert abs(res_live["mu_accel_implied_yoy_pct"] - (345.03 + res_live["mu_accel_delta_pred_pp"])) <= 0.1
+
+    obs_filed = obs_unfiled + [{"calendar_qtr": "2026Q4", "y_val": 366.27, "us_filed_at": "2026-12-18"}]
+    nc_filed = {
+        "full_intercept": 3.0,
+        "full_slope": 0.90,  # in-sample refit must NOT overwrite pre-filing OOS!
+        "beats_rw": True,
+        "oos_rows": [{"calendar_qtr": "2026Q4", "actual_y": 21.24, "pred_y": -24.36}],
+    }
+    res_graded = ab.compute_mu_live_nowcast(
+        "2026Q4", ["2026-09", "2026-10", "2026-11"], mu_tw, mu_prev, obs_filed, nc_filed
+    )
+    assert res_graded["mu_status"] == "realized_oos_graded"
+    assert res_graded["mu_accel_delta_pred_pp"] == -24.4
+    assert res_graded["mu_accel_implied_yoy_pct"] == round(345.03 - 24.36, 1)  # anchored to 2026Q3, never 2026Q4!
+    assert res_graded["mu_realized_yoy_pct"] == 366.3
+    assert res_graded["mu_filed_at"] == "2026-12-18"
+
+
+def test_p2_parquet_schema_nullability_and_sec_duration_contracts() -> None:
+    """P2 Pandera-style column types, non-nulls, PKs, SEC 90-98d non-overlap & Fidelity Scorecard."""
+    import importlib.util
+
+    audit_md = (ROOT / "AUDIT_REPORT.md").read_text(encoding="utf-8")
+    assert "## 5. Fidelity Scorecard" in audit_md
+    assert "`PASS`" in audit_md
+
+    sec_rows = list(csv.DictReader((ROOT / "data" / "silver" / "us_sec_quarterly_panel.csv").open(encoding="utf-8")))
+    assert len(sec_rows) >= 240
+    by_tk: dict[str, list[tuple[str, str, str]]] = {}
+    seen_sec: set[tuple[str, str]] = set()
+    for r in sec_rows:
+        key = (r["ticker"], r["calendar_qtr"])
+        assert key not in seen_sec
+        seen_sec.add(key)
+        days = int(r["period_days"])
+        assert 80 <= days <= 105, f"Non-quarterly duration leak ({days}d) in {r}"
+        assert r["period_start"] < r["period_end"] < r["rev_filed_at"]
+        by_tk.setdefault(r["ticker"], []).append((r["period_start"], r["period_end"], r["calendar_qtr"]))
+    for tk, segs in by_tk.items():
+        segs.sort()
+        for (s1, e1, q1), (s2, e2, q2) in zip(segs, segs[1:]):
+            assert s2 > e1, f"Overlapping SEC quarters for {tk}: {q1} ({s1}..{e1}) vs {q2} ({s2}..{e2})"
+
+    if importlib.util.find_spec("pyarrow") is None:
+        return
+    import pyarrow as pa  # type: ignore
+    import pyarrow.parquet as pq  # type: ignore
+
+    site_data = ROOT / "site" / "data"
+    tw_tbl = pq.read_table(site_data / "taiwan_monthly_panel.parquet")
+    assert pa.types.is_date(tw_tbl.schema.field("published_at").type)
+    assert pa.types.is_floating(tw_tbl.schema.field("rev_usd_m").type)
+    for col in ("fiscal_ym", "ticker", "layer", "rev_twd_k", "rev_usd_m", "published_at"):
+        assert tw_tbl[col].null_count == 0
+    tw_pks = list(zip(tw_tbl["fiscal_ym"].to_pylist(), tw_tbl["ticker"].to_pylist()))
+    assert len(tw_pks) == len(set(tw_pks))
+
+    sec_tbl = pq.read_table(site_data / "us_sec_quarterly_panel.parquet")
+    assert pa.types.is_date(sec_tbl.schema.field("period_start").type)
+    assert pa.types.is_date(sec_tbl.schema.field("period_end").type)
+    assert pa.types.is_integer(sec_tbl.schema.field("period_days").type)
+    for col in ("calendar_qtr", "ticker", "period_start", "period_end", "period_days", "rev_filed_at", "rev_usd_m"):
+        assert sec_tbl[col].null_count == 0
+
+    idx_tbl = pq.read_table(site_data / "layer_indices.parquet")
+    for col in ("fiscal_ym", "group_id", "n_tickers", "rev_usd_m"):
+        assert idx_tbl[col].null_count == 0
+    idx_pks = list(zip(idx_tbl["fiscal_ym"].to_pylist(), idx_tbl["group_id"].to_pylist()))
+    assert len(idx_pks) == len(set(idx_pks))

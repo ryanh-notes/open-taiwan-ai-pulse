@@ -42,7 +42,7 @@
    - After replacing smartphone-heavy MediaTek with TSMC-backed AI ASIC leader **GUC (`3443`)** and adding 5 pure-play bottlenecks (**Scientech `3131`**, **AllRing `6187`**, **King Slide `2059`**, **Lotes `3533`**, **BizLink-KY `3665`**), the All-29 equal-weighted median grew **`+70.0%` USD YoY** (`+1.8%` USD MoM; `100.0%` positive breadth; IFRS de-consolidated monthly total **`$100.87B`** after stripping `$5.22B/mo` of Wistron/Wiwynn consolidation overlap).
    - Pure-play **Layer 2 (BMC & AI ASIC: ASPEED, Alchip-KY, GUC)** led on USD-weighted growth at **`+210.7%`** (`+137.3%` EW median).
 2. **Sequential Turning Point (`2026-11` USD MoM vs. 5-Year Seasonal Norm):**
-   - Looking past lagging YoY base effects reveals that **NAND/module channels already cracked sequentially in November 2026**—*one week before* TrendForce's Dec 7 `-20.5% WoW` `512Gb TLC NAND` wafer spot drop (`open-memory-panel` v1.2.0): **ADATA (`3260`) `-9.8%` MoM** (`-17.9 pp` vs 5Y seasonal norm) and **Phison (`8299`) `-6.0%` MoM** (`-4.7 pp` vs 5Y norm; sub-stack **`-7.9%` MoM / `-11.3 pp` vs 5Y norm**).
+   - Looking past lagging YoY base effects reveals that **NAND/module channels already cracked sequentially in November 2026**—*one week before* TrendForce's Dec 7 `-20.5% WoW` (and `-25.95%` 2-week through Dec 14) `512Gb TLC NAND` wafer spot drop (`open-memory-panel` v2.0.0): **ADATA (`3260`) `-9.8%` MoM** (`-17.9 pp` vs 5Y seasonal norm) and **Phison (`8299`) `-6.0%` MoM** (`-4.7 pp` vs 5Y norm; sub-stack **`-7.9%` MoM / `-11.3 pp` vs 5Y norm**).
    - Over the same month, **Ex-HBM DRAM fabs held firm**: **Nanya Tech (`2408`) `-0.1%` MoM** and **Winbond (`2344`) `+2.0%` MoM** (sub-stack **`+0.9%` MoM**).
 3. **Honest Bitemporal PIT Evaluation vs. Zero-Data Random Walk (`ŷ_t = y_{t-1}` / `0`):**
    - Using strictly **as-first-filed** SEC values (`first_filed`, isolating `21` historical restatements), **91-day normalization** on `4` 14-week quarters (`MU 2026Q3` 98d, etc.), and training-set causality (`max(train.us_filed_at) < test.tw_published_at`):
@@ -70,6 +70,15 @@ Or in Python (`pip install duckdb`):
 import duckdb
 df = duckdb.sql("SELECT * FROM read_parquet('https://ryanh-notes.github.io/open-taiwan-ai-pulse/data/layer_indices.parquet') ORDER BY fiscal_ym DESC").df()
 ```
+
+### Benchmark & Audit Design: Why Custom Bitemporal SEC XBRL vs. Generic Wrappers (`edgartools`)
+
+Our SEC anchor compiler runs on Python 3 stdlib only (`scripts/fetch_sec_xbrl.py` + `scripts/audit_and_build.py`) rather than wrapping heavyweight generic parsers like `edgartools` in order to guarantee strict out-of-sample causality:
+- **Zero `as_of` look-ahead leakage (`edgartools #1699`):** Every SEC quarter stores both `pit_rev_usd_m` (`first_filed`) and latest revised `rev_usd_m` (`21` restatements isolated), and expanding PIT nowcasts enforce `max(train.us_filed_at) < test.tw_published_at`.
+- **Contiguous standalone quarters & anti-365d TTM guard (`edgartools #1694`):** Rejects `AMZN`-style `365d` rolling TTM rows embedded in `10-Q` filings and asserts strictly non-overlapping `90–98d` standalone periods per filer.
+- **52/53-week & 14-week normalization (`edgartools #2166`):** Explicitly normalizes `98d` (14-week) quarters (`MU`, `NVDA`, `AMD`) to `91d` so YoY inflections are never distorted by an extra calendar week.
+
+All Parquet schema types, non-null contracts, IFRS de-consolidation identities, and quarter-duration bounds run in CI (`pytest -v tests/test_pipeline.py`) and publish a deterministic Fidelity Scorecard in [`AUDIT_REPORT.md`](./AUDIT_REPORT.md).
 
 ---
 

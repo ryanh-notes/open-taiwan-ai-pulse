@@ -4238,6 +4238,7 @@
     "big4_rw_baseline_yoy_pct": 107.59,
     "big4_beats_rw": false,
     "big4_status": "indicative_only_rw_ties_levels",
+    "mu_status": "live_unfiled_forecast",
     "mu_target_cq": "2026Q4",
     "mu_months_window": [
       "2026-09",
@@ -4248,6 +4249,9 @@
     "mu_tw_delta_yoy_pp": -23.08,
     "mu_accel_delta_pred_pp": -24.4,
     "mu_accel_implied_yoy_pct": 320.6,
+    "mu_realized_yoy_pct": null,
+    "mu_realized_delta_yoy_pp": null,
+    "mu_filed_at": null,
     "mu_accel_beats_rw": true,
     "nvda_live_forecast_suppressed": true,
     "nvda_suppression_reason": "Negative control failed null benchmark (OOS R^2_vs_RW <= 0); forecast suppressed fail-closed.",

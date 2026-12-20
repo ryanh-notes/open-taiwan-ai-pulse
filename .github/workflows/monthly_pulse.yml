@@ -94,6 +94,7 @@ jobs:
           test -f site/data/taiwan_monthly_panel.parquet
           test -f site/data/us_sec_quarterly_panel.parquet
           test -f site/data/layer_indices.parquet
+          pytest -v tests/test_pipeline.py
           python3 scripts/generate_report_assets.py
 
       - name: Install CJK & serif fonts for Typst PDF compilation on Ubuntu

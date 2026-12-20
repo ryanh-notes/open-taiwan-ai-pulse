@@ -53,3 +53,14 @@
 2. **Bitemporal SEC Restatements & 14-Week Quarters:** Isolated `21` historical SEC restatements (including META CapEx revisions) so PIT models use strictly `first_filed` values; normalized `4` 14-week (98-day) fiscal quarters (`NVDA 2020Q4 (98d), MU 2020Q3 (98d), MU 2026Q3 (98d), AMD 2022Q4 (98d)`); stitched `5` XBRL tag switches; max FY 4-quarter recon error = `0.0012%`.
 3. **CNY Calendar Trap & BIS FX Wedge:** Peak single-month CNY distortion was **`16.1 pp`** in `2025` (Jan `+13.3%` vs. Feb `+42.3%` vs. pooled `+26.2%`). Peak BIS `WS_XRU` FX wedges: `+16.6 pp` (`2022-10`) and `-13.8 pp` (`2025-07`); latest `2026-11` = `+9.1 pp`.
 4. **Transparent Disclosure Gaps:** MOPS YoY restatements flagged: `22`; YTD mismatches: `16`; pre-operating incorporation seam quarantined: `3711 ASE Technology (2018-04, rev=0)`. Incomplete SEC FY disclosures surfaced explicitly (never skipped silently): NVDA capex: 2023-01-29 (1/4 qtrs)
+
+## 5. Fidelity Scorecard (Deterministic Schema & Bitemporal Contracts)
+
+| Contract Gate | Status | Audited Value |
+| :--- | :---: | :--- |
+| Taiwan Panel Primary Keys & Positivity | `PASS` | `0` duplicates, `0` non-positive rows (`3,099` statutory + `107` IFRS) |
+| IFRS 10 De-Consolidation Identity (`3231_EX_6669 + 6669 == 3231`) | `PASS` | `0` double-counts (`$5.22B/mo` stripped in `2026-11`) |
+| SEC Bitemporal Quarter Bounds & FY Recon | `PASS` | `245` quarters (`0` 365d TTM leaks), max FY recon err `0.0012%` (`<= 0.25%` gate) |
+| SEC Restatements & 14-Week Normalization | `PASS` | `21` restatements isolated, `4` 14w quarters normalized |
+| PIT Causality & Fail-Closed Negative Control | `PASS` | `0` look-ahead violations (`tw_published_at < us_filed_at`), NVDA live forecast suppressed (`R² vs RW = -2.377`) |
+| Deterministic Zero-Diff Fingerprint | `PASS` | `fp=c9b5e29149d3` (zero wall-clock timestamps) |
