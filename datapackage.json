@@ -151,7 +151,7 @@
       "path": "data/silver/us_sec_quarterly_panel.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "hash": "sha256:7a4e9354e0a0515c2e35383bf27725624b2c5e28e9ec6d6cc9a4e2216a6d149e",
+      "hash": "sha256:a3b1b5def89cdf796e5395351de9c439195ba006ec264d7e01d6577e99b1d4c5",
       "schema": {
         "primaryKey": [
           "calendar_qtr",
@@ -294,7 +294,7 @@
       "path": "data/gold/layer_indices.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "hash": "sha256:2ea2d8bae15105f5d15a25c5831052a080ca81c245dedce7446b8caf8c2f0f94",
+      "hash": "sha256:3fbb86147b15b6f2fb396e6d19eab69672255fe5f0a35df43e081d30e1cfa8f5",
       "schema": {
         "primaryKey": [
           "fiscal_ym",
@@ -307,7 +307,7 @@
       "path": "data/gold/nowcast_pit_backtest.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "hash": "sha256:bbf35661d3143abe95226d613883313165fc8f5e54971d23d0a85a31420167ed",
+      "hash": "sha256:70ce62ab071673b6ed57ec4a9430726fbfad12d31beba58065602f38bcd34bab",
       "schema": {
         "primaryKey": [
           "target",
@@ -316,5 +316,5 @@
       }
     }
   ],
-  "content_sha256": "c9b5e29149d3b7b753832036ab7a59c28726149e939e5775aca823ad590118f2"
+  "content_sha256": "835fd735b845cc76959efb77f825db22820b6522b5b97a7ab7191561b0ba7600"
 }

@@ -1,9 +1,9 @@
 # Automated Data Audit Report — Open Taiwan AI Supply-Chain Pulse
 
-- **Dataset Version:** `v2.0.0` (deterministic build fingerprint `c9b5e29149d3`)
+- **Dataset Version:** `v2.0.0` (deterministic build fingerprint `835fd735b845`)
 - **Scope Discipline:** **Taiwan Statutory Monthly Revenue Panel** (ex-Korea HBM, ex-Japan SPE/ABF, ex-Mainland opticals); curated discretionary monitor (not a survivorship-free quant backtest universe).
 - **Taiwan Monthly Panel:** `3,099` statutory rows + `107` IFRS de-consolidated rows (`2018-01` to `2026-11`, `29` pure-play tickers)
-- **U.S. SEC XBRL Panel:** `245` bitemporal standalone quarters (`2018Q1` to `2026Q3`, `7` entities)
+- **U.S. SEC XBRL Panel:** `246` bitemporal standalone quarters (`2018Q1` to `2026Q4`, `7` entities)
 - **All Hard Assertions Passed:** `True` (`0` duplicate keys, `0` non-positive revenues, `0` IFRS consolidation double-counts, SEC FY max recon error `0.0012%`, `0` PIT look-ahead or training-causality violations)
 
 ## 1. Latest Monthly Pulse Snapshot (`2026-11`, Equal-Weighted Median Primary + IFRS De-Consolidated USD)
@@ -36,13 +36,13 @@
 
 | Bitemporal PIT Model | OOS Qtrs | Full $r$ | CT OOS $R^2$ | Naive RW $R^2$ | $R^2$ vs RW | Model / RW MAE | DM $t$-stat | Med. Lead (to 10-Q/K) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **MU 91d Rev Inflection (`ΔYoY`)** via TW Memory `ΔYoY` | `20` | `0.790` | `0.546` | `-0.043` | **`+0.565`** | `25.3` / `31.0 pp` | `+1.22` | `16d` |
+| **MU 91d Rev Inflection (`ΔYoY`)** via TW Memory `ΔYoY` | `21` | `0.765` | `0.506` | `-0.051` | **`+0.530`** | `26.3` / `30.5 pp` | `+1.14` | `16d` |
 | **Big-4 Cash CapEx Inflection (`ΔYoY`)** via TW AI Core `ΔYoY` | `21` | `0.276` | `-0.025` | `0.035` | **`-0.062`** | `10.2` / `9.6 pp` | `-0.27` | `21d` |
 | Big-4 Cash CapEx Levels (`YoY`) via TW AI Core *(vs RW)* | `21` | `0.915` | `0.886` | `0.876` | **`+0.079`** | `9.7` / `9.6 pp` | `+0.29` | `21d` |
-| MU 91d Rev Levels (`YoY`) via TW Memory *(ex-2026 RW fails)* | `20` | `0.940` | `0.865` | `0.812` | **`+0.283`** | `33.2` / `31.0 pp` | `+0.54` | `16d` |
+| MU 91d Rev Levels (`YoY`) via TW Memory *(ex-2026 RW fails)* | `21` | `0.956` | `0.900` | `0.862` | **`+0.277`** | `32.9` / `30.5 pp` | `+0.54` | `16d` |
 | NVDA 91d Rev Levels *(negative control — live suppressed)* | `21` | `0.027` | `-0.181` | `0.650` | **`-2.377`** | `62.5` / `31.7 pp` | `-1.81` | `46d` |
 
-- **Live Micron Turning-Point Read (`2026-09+2026-10+2026-11`, dynamic rolling 3M window):** Taiwan Ex-HBM Memory 3M YoY change `-23.1 pp` → stationary acceleration model implies **`-24.4 pp`** QoQ YoY shift (implied MU YoY **`+320.6%`**; `beats_rw=True`).
+- **Graded Micron OOS Read (`2026Q4`, filed `2026-12-18`, window `2026-09+2026-10+2026-11`):** Pre-filing causal PIT forecast `-24.4 pp` (implied **`+320.7%`**) vs. realized 10-Q **`+366.3%`** (`+21.2 pp`; `beats_rw=True`).
 - **Live Big-4 Intra-Quarter Monitor (`2026Q4`, dedicated `2M` QTD OLS on `2026-10+2026-11`):** Taiwan AI Core QTD USD `+76.3%` → indicative OLS `+104.4%` vs. Naive RW baseline `+107.6%` (`status=indicative_only_rw_ties_levels`).
 - **NVDA Live Forecast:** Explicitly **suppressed** (`Negative control failed null benchmark (OOS R^2_vs_RW <= 0); forecast suppressed fail-closed.`).
 - **Latest Completed Big-4 SEC CapEx (`2026Q3`):** Cash CapEx `$201.9B` (`+107.6%` YoY) + Finance Lease ROU `$8.8B` = **`$210.7B`**.
@@ -60,7 +60,7 @@
 | :--- | :---: | :--- |
 | Taiwan Panel Primary Keys & Positivity | `PASS` | `0` duplicates, `0` non-positive rows (`3,099` statutory + `107` IFRS) |
 | IFRS 10 De-Consolidation Identity (`3231_EX_6669 + 6669 == 3231`) | `PASS` | `0` double-counts (`$5.22B/mo` stripped in `2026-11`) |
-| SEC Bitemporal Quarter Bounds & FY Recon | `PASS` | `245` quarters (`0` 365d TTM leaks), max FY recon err `0.0012%` (`<= 0.25%` gate) |
+| SEC Bitemporal Quarter Bounds & FY Recon | `PASS` | `246` quarters (`0` 365d TTM leaks), max FY recon err `0.0012%` (`<= 0.25%` gate) |
 | SEC Restatements & 14-Week Normalization | `PASS` | `21` restatements isolated, `4` 14w quarters normalized |
 | PIT Causality & Fail-Closed Negative Control | `PASS` | `0` look-ahead violations (`tw_published_at < us_filed_at`), NVDA live forecast suppressed (`R² vs RW = -2.377`) |
-| Deterministic Zero-Diff Fingerprint | `PASS` | `fp=c9b5e29149d3` (zero wall-clock timestamps) |
+| Deterministic Zero-Diff Fingerprint | `PASS` | `fp=835fd735b845` (zero wall-clock timestamps) |

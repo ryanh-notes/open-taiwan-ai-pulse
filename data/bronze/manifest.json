@@ -1,10 +1,10 @@
 {
   "config_sha256": "7b6029d4a27b7dfd4a69d322e6d3e33bb9bc8847a0779e40c5ab8adc0cefbaf1",
   "derived_hashes": {
-    "data/gold/layer_indices.csv": "2ea2d8bae15105f5d15a25c5831052a080ca81c245dedce7446b8caf8c2f0f94",
-    "data/gold/nowcast_pit_backtest.csv": "bbf35661d3143abe95226d613883313165fc8f5e54971d23d0a85a31420167ed",
+    "data/gold/layer_indices.csv": "3fbb86147b15b6f2fb396e6d19eab69672255fe5f0a35df43e081d30e1cfa8f5",
+    "data/gold/nowcast_pit_backtest.csv": "70ce62ab071673b6ed57ec4a9430726fbfad12d31beba58065602f38bcd34bab",
     "data/silver/taiwan_monthly_panel.csv": "11e06541d43215af51572a15a549434555fb4f191f8fd497b7132a6609db5c37",
-    "data/silver/us_sec_quarterly_panel.csv": "7a4e9354e0a0515c2e35383bf27725624b2c5e28e9ec6d6cc9a4e2216a6d149e"
+    "data/silver/us_sec_quarterly_panel.csv": "a3b1b5def89cdf796e5395351de9c439195ba006ec264d7e01d6577e99b1d4c5"
   },
   "files": {
     "data/bronze/bis_fx_twd_usd.csv": {
@@ -686,9 +686,9 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
     },
     "data/bronze/sec_xbrl/MU_facts.json": {
-      "bytes": 77966,
-      "rows": 295,
-      "sha256": "e5981dfc2f054817ea8967aa07ecc743ac0ffea5d7746aa74239271c51204e29",
+      "bytes": 79022,
+      "rows": 299,
+      "sha256": "d75720c82b6e56123b9709c958091f51b48d8e6071dbf0cb70855a92dd610d19",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json"
     },
     "data/bronze/sec_xbrl/NVDA_facts.json": {
@@ -700,7 +700,7 @@
     "data/bronze/twse_openapi/twse_openapi_2026-11.json": {
       "bytes": 15652,
       "rows": 22,
-      "sha256": "0aae2a34ec2e953e57dc00f99f41892a5dcee3f95950d93b2d5a6624af0c2691",
+      "sha256": "a8ff7f001ffdb009c0d026d52252b7caf8d271c25fe4b1cda563c2385e15ec86",
       "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
     }
   },

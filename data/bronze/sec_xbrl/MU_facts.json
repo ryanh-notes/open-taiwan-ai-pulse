@@ -1,10 +1,10 @@
 {
   "ticker": "MU",
   "cik": "0000723125",
-  "entity_name": "Micron Technology, Inc.",
+  "entity_name": "MICRON TECHNOLOGY INC",
   "role": "chipmaker",
   "fye_month": 8,
-  "fact_count": 295,
+  "fact_count": 299,
   "concepts": {
     "CapitalExpendituresIncurredButNotYetPaid": [
       {
@@ -1008,6 +1008,17 @@
         "fp": "Q1",
         "form": "10-Q",
         "filed": "2025-12-18",
+        "frame": null
+      },
+      {
+        "start": "2025-08-29",
+        "end": "2025-11-27",
+        "val": 5389000000,
+        "accn": "0000723125-26-000044",
+        "fy": 2027,
+        "fp": "Q1",
+        "form": "10-Q",
+        "filed": "2026-12-18",
         "frame": "CY2025Q4"
       },
       {
@@ -1042,6 +1053,17 @@
         "form": "10-K",
         "filed": "2026-10-09",
         "frame": "CY2026"
+      },
+      {
+        "start": "2026-09-04",
+        "end": "2026-12-03",
+        "val": 13210000000,
+        "accn": "0000723125-26-000044",
+        "fy": 2027,
+        "fp": "Q1",
+        "form": "10-Q",
+        "filed": "2026-12-18",
+        "frame": "CY2026Q4"
       }
     ],
     "RevenueFromContractWithCustomerExcludingAssessedTax": [
@@ -2308,6 +2330,17 @@
         "fp": "Q1",
         "form": "10-Q",
         "filed": "2025-12-18",
+        "frame": null
+      },
+      {
+        "start": "2025-08-29",
+        "end": "2025-11-27",
+        "val": 13643000000,
+        "accn": "0000723125-26-000044",
+        "fy": 2027,
+        "fp": "Q1",
+        "form": "10-Q",
+        "filed": "2026-12-18",
         "frame": "CY2025Q4"
       },
       {
@@ -2364,6 +2397,17 @@
         "form": "10-K",
         "filed": "2026-10-09",
         "frame": "CY2026"
+      },
+      {
+        "start": "2026-09-04",
+        "end": "2026-12-03",
+        "val": 63613000000,
+        "accn": "0000723125-26-000044",
+        "fy": 2027,
+        "fp": "Q1",
+        "form": "10-Q",
+        "filed": "2026-12-18",
+        "frame": "CY2026Q4"
       }
     ],
     "Revenues": [
