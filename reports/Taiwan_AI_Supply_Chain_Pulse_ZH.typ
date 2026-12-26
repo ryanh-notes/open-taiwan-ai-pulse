@@ -106,14 +106,14 @@
 
 #v(5pt)
 #keybox(title: "核心摘要——提纯 AI 瓶颈、消除 IFRS 重复记账与诚实基准检验")[
-  与价格侧姊妹仓库 `open-memory-panel` 互补，本链路追踪 #v_tw_tickers 家台湾纯 AI 硬件核心厂商的法定月营收（`量 × 价`），经 BIS `WS_XRU` 汇率还原为美元，并锚定 #v_us_entities 家美股 SEC EDGAR XBRL 财报。`v2.0` 重点排除了公开供应链追踪器最常见的三大硬伤：*(1) IFRS 10 合并去重*——自动派生 `纬创剔除纬颖 (3231 − 6669)`，消除 #v_ifrs_avoided/月 的母子公司重复计入；*(2) 等权中位数为主信号*——剔除手机占比过高的联发科、引入台积电生态 ASIC 龙头创意（`3443`）及 5 支 CoWoS/滑轨/连接器瓶颈，彻底摆脱巨头稀释；*(3) 月环比季节性与随机游走对照*——揭示闪存渠道在 #v_ym_max 环比其实已提前转弱，同时美光平稳拐点模型（`ΔYoY`）相对零数据随机游走取得 *#v_mu_acc_r2_rw* 增益。
+  与价格侧姊妹仓库 `open-memory-panel` 互补，本链路追踪 #v_tw_tickers 家台湾纯 AI 硬件核心厂商的法定月营收（`量 × 价`），经 BIS `WS_XRU` 汇率还原为美元，并锚定 #v_us_entities 家美股 SEC EDGAR XBRL 财报。`v2.0` 重点排除了公开供应链追踪器最常见的三大硬伤：*(1) IFRS 10 合并去重*——自动派生 `纬创剔除纬颖 (3231 − 6669)`，#v_ym_max 单月消除 #v_ifrs_avoided 的母子公司重复计入；*(2) 等权中位数为主信号*——剔除手机占比过高的联发科、引入台积电生态 ASIC 龙头创意（`3443`）及 5 支 CoWoS/滑轨/连接器瓶颈，彻底摆脱巨头稀释；*(3) 月环比季节性与随机游走对照*——揭示闪存渠道在 #v_ym_max 环比其实已提前转弱，同时美光平稳拐点模型（`ΔYoY`）相对零数据随机游走取得 *#v_mu_acc_r2_rw* 增益。
 ]
 
 = 1. 五层物理 AI 硬件栈脉冲（#v_ym_min 至 #v_ym_max，等权中位数）
 - *第一层 · 晶圆代工、CoWoS 设备与载板（#v_ym_max 等权中位同比 #v_l1_med_yoy，环比 #v_l1_mom）：* 台积电（#v_tsmc_usd_b/月，#v_tsmc_usd_yoy）叠加 CoWoS 设备龙头万润（`6187`，#v_allring_usd_yoy）、弘塑（`3131`）、载板与探针卡。
 - *第二层 · 纯服务器芯片与定制 AI ASIC（等权中位 #v_l2_med_yoy；美元加权 #v_l2_usd_yoy）：* 零手机稀释——由信骅 BMC（`5274`，#v_aspeed_usd_yoy）、世芯-KY（`3661`，#v_alchip_usd_yoy）与创意（`3443`，#v_guc_usd_yoy）构成。
 - *第三层 · 非 HBM 存储与闪存渠道代理（同比 #v_l3_med_yoy，环比 #v_l3_mom）：* 明确不含韩/美 HBM；同比虽仍处高位，但*月环比已出现明显结构分化*。
-- *第四层 · AI 服务器与机柜代工（等权中位 #v_l4_med_yoy，环比 #v_l4_mom，IFRS 去重）：* 全部总额采用 `纬创剔除纬颖 + 纬颖` 叠加广达、英业达与鸿海，杜绝 #v_ifrs_avoided/月 的并表重复计价。
+- *第四层 · AI 服务器与机柜代工（等权中位 #v_l4_med_yoy，环比 #v_l4_mom，IFRS 去重）：* 全部总额采用 `纬创剔除纬颖 + 纬颖` 叠加广达、英业达与鸿海，杜绝 #v_ym_max 单月 #v_ifrs_avoided 的并表重复计价。
 - *第五层 · 交换机、板材、电源、滑轨与液冷（等权中位 #v_l5_med_yoy，环比 #v_l5_mom）：* 纳入 AI 机柜核心卡点川湖滑轨（`2059`，#v_kingslide_usd_yoy）、嘉泽插槽（`3533`）、贸联-KY AEC 铜缆（`3665`）及台光电、智邦、台达电、奇鋐、双鸿。
 
 #figure(
@@ -175,7 +175,7 @@
   inset: 4.5pt,
   align: (left, right, right, right, right, right, right),
   [*严格双时态 PIT 模型（零泄漏）*], [*CT $R^2$*], [*RW $R^2$*], [*相对 RW*], [*MAE / RW*], [*DM $t$*], [*领先\* *],
-  [*美光 91d 营收拐点（`ΔYoY`）*], [0.546], [-0.043], [*#v_mu_acc_r2_rw*], [#v_mu_acc_mae / #v_mu_acc_rw_mae], [*#v_mu_acc_dm*], [#v_mu_acc_lead],
+  [*美光 91d 营收拐点（`ΔYoY`）*], [0.506], [-0.051], [*#v_mu_acc_r2_rw*], [#v_mu_acc_mae / #v_mu_acc_rw_mae], [*#v_mu_acc_dm*], [#v_mu_acc_lead],
   [四大云厂现金 CapEx 水平（`YoY`）], [#v_cap_lvl_r2], [#v_cap_lvl_rw_r2], [#v_cap_lvl_vs_rw], [#v_cap_lvl_mae / #v_cap_lvl_rw_mae], [#v_cap_lvl_dm], [#v_cap_lvl_lead],
   [四大云厂现金 CapEx 拐点（`ΔYoY`）], [-0.025], [0.035], [#v_cap_acc_r2_rw], [10.2 / 9.6 pp], [-0.27], [#v_cap_lvl_lead],
   [英伟达 91d 营收水平 *（负对照）*], [-0.181], [0.650], [#v_nvda_r2_rw], [62.5 / 31.7 pp], [-1.81], [46d],
@@ -191,7 +191,7 @@
 ]
 
 #warnbox(title: "动态滚动实时跟踪（零硬编码日期）")[
-  基于自动滚动推导的美光最新完整 3 个月财季窗口（#raw(v_live_mu_win)），平稳拐点模型隐含本季同比环比减速 *#v_live_mu_delta*（隐含同比 *#v_live_mu_yoy*）。对于 #v_live_cq（#raw(v_live_months)，采用专用 2 个月 QTD 回归），台股 AI 核心季内美元同比 #v_live_x_yoy 对应四大云厂参考读数 *#v_live_b4_ols*（对比随机游走基线 *#v_live_b4_rw*，建议结合云厂管理层指引交叉核对）。
+  基于自动滚动推导的美光最新完整 3 个月财季窗口（#raw(v_live_mu_win)），平稳拐点模型事前隐含本季同比环比减速 *#v_live_mu_delta*（隐含同比 *#v_live_mu_yoy*；`MU 2026Q4` 已于 `2026-12-18` 披露，实际录得 `+366.3%`、`ΔYoY +21.2 pp`）。对于 #v_live_cq（#raw(v_live_months)，采用专用 2 个月 QTD 回归），台股 AI 核心季内美元同比 #v_live_x_yoy 对应四大云厂参考读数 *#v_live_b4_ols*（对比随机游走基线 *#v_live_b4_rw*，建议结合云厂管理层指引交叉核对）。
 ]
 
 // ==================== PAGE 4 ====================
